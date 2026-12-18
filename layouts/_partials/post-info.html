@@ -4,7 +4,7 @@
 {{ end }}
 {{ $machineDateFormat := "2006-01-02" }}
 
-<div class="post-info noselect">
+<div class="post-info">
     {{ if not .Date.IsZero }}
         <div class="post-date dt-published">
             <time datetime="{{ .Date.Format $machineDateFormat }}">

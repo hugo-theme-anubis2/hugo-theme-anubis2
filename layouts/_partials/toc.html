@@ -9,7 +9,7 @@
   {{ $tocContent := .TableOfContents }}
   {{ if findRE "<li>" $tocContent }}
   <!-- we show the toc only if we have element in .TableOfContents -->
-  <details class="toc noselect">
+  <details class="toc">
     <summary>Table of Contents</summary>
     <div class="inner">{{ .TableOfContents }}</div>
   </details>
@@ -18,19 +18,16 @@
 
 
 <script>
-  var toc = document.querySelector(".toc");
-  if (toc) {
-    toc.addEventListener("click", function () {
-      if (event.target.tagName !== "A") {
-        event.preventDefault();
-        if (this.open) {
-          this.open = false;
-          this.classList.remove("expanded");
-        } else {
-          this.open = true;
-          this.classList.add("expanded");
-        }
-      }
-    });
-  }
+  (function () {
+    // Let the native <details>/<summary> handle toggling (mouse and keyboard);
+    // clicks inside the expanded list no longer collapse it. Only keep the
+    // "expanded" class (used for the cursor style) in sync.
+    var toc = document.querySelector("details.toc");
+    if (!toc) return;
+    function sync() {
+      toc.classList.toggle("expanded", toc.open);
+    }
+    toc.addEventListener("toggle", sync);
+    sync();
+  })();
 </script>
