@@ -782,13 +782,6 @@ article video {
     padding-inline-start: 20px;
 }
 
-/* Other pages */
-.terms {
-    list-style-type: none;
-    padding: 0;
-    line-height: 2rem;
-}
-
 /* Pagination */
 
 .pagination {
