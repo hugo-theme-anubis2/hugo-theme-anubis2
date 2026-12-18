@@ -1,0 +1,10 @@
+<!doctype html><html><body style="margin:0;display:grid;grid-template-columns:1fr 1fr;font-family:-apple-system">
+<div style="background:#fff;color:#1a1a1a;padding:30px"><img src="logo-200.png" width="200"><div id="l1"></div></div>
+<div style="background:#1d1e20;color:#eee;padding:30px"><div id="l2"></div></div>
+<script>
+Promise.all(['logo-lockup.svg','logo-mark.svg','logo-stacked.svg'].map(f=>fetch(f).then(r=>r.text()))).then(([a,b,c])=>{
+ for (const id of ['l1','l2']) document.getElementById(id).innerHTML =
+  `<div style="height:60px;margin:20px 0">${a}</div><div style="height:160px;margin:20px 0">${b}</div><div style="height:260px">${c}</div>`;
+ document.querySelectorAll('svg').forEach(s=>{s.style.height='100%';s.style.width='auto';s.style.display='block'});
+});
+</script></body></html>
