@@ -5,14 +5,29 @@ article.post .content figure {
   overflow: hidden;
 }
 
+/* the figure clips its own rounded corners; square media avoids a notch where
+   the image meets the caption */
 article.post .content figure img,
 article.post .content figure video,
 article.post .content figure > svg {
   margin: 0 auto;
-  border-radius: 12px;
+  border-radius: 0;
 }
 
 article.post .content figure figcaption {
   margin: 0;
   padding: 0.75rem 1rem;
+}
+
+/* Transparent SVG illustrations are usually drawn for a light page: give them a
+   light plate in dark mode (no-op in light mode). Icons, avatars and emoji opt out. */
+.e-content img:is([src$=".svg" i], [src*=".svg?" i]):not(.emoji, .icon, [class*="icon-"], [class*="avatar"]) {
+  box-sizing: border-box;
+  padding: var(--img-plate-padding);
+  border-radius: 6px;
+  background-color: var(--img-plate-bg);
+}
+
+article.post .content figure img:is([src$=".svg" i], [src*=".svg?" i]) {
+  border-radius: 0;
 }

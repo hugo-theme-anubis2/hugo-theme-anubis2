@@ -1,9 +1,22 @@
 /* ====== shared ====== */
 
+/* Secondary text uses the theme's muted colour rather than opacity, so it keeps
+   >= 4.5:1 contrast in both colour schemes. */
+
 .idea-list__meta-sep,
 .idea-card__meta-sep {
-  opacity: 0.5;
   margin: 0 0.3em;
+}
+
+/* CJK has no true italics (browsers slant the glyphs) and no letter case:
+   keep the Latin-only typographic accents away from Chinese/Japanese/Korean. */
+:is(.idea-list__intro, .idea-list__entry-takeaway--empty, .idea-step__ai-excerpt):is(:lang(zh), :lang(ja), :lang(ko)) {
+  font-style: normal;
+}
+
+:is(.idea-step__name, .idea-card__takeaway-label, .idea-card__tags-label):is(:lang(zh), :lang(ja), :lang(ko)) {
+  text-transform: none;
+  letter-spacing: 0.02em;
 }
 
 /* ====== list page ====== */
@@ -13,15 +26,15 @@
 }
 
 .idea-list__title {
-  font-size: 1.35em;
-  line-height: 1.5em;
+  font-size: var(--page-title-size);
+  line-height: 1.3;
   font-weight: 600;
   letter-spacing: 0.02em;
   margin: 0 0 0.5rem;
 }
 
 .idea-list__intro {
-  opacity: 0.7;
+  color: var(--post-info-color);
   font-style: italic;
 }
 
@@ -37,16 +50,20 @@
   text-decoration: none;
 }
 
+/* the negative inline margin (padding + 1px border) keeps the entry text aligned
+   with the page title while the hover card still gets its padding */
 .idea-list__entry-link {
   display: block;
+  margin-inline: calc(-1rem - 1px);
   padding: 1.5rem 1rem;
   border: 1px solid transparent;
   border-radius: 6px;
   transition: background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
+/* background + border carry the hover state in dark mode, where a shadow is invisible */
 .idea-list__entry-link:hover {
-  background: rgba(127, 127, 127, 0.05);
+  background: var(--card-color);
   border: 1px solid var(--card-border-color);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
 }
@@ -54,7 +71,7 @@
 .idea-list__entry-meta {
   font-size: 0.8rem;
   letter-spacing: 0.04em;
-  opacity: 0.6;
+  color: var(--post-info-color);
   margin-bottom: 0.4rem;
 }
 
@@ -78,13 +95,13 @@
 }
 
 .idea-list__glyph {
-  opacity: 0.5;
-  font-family: monospace;
+  color: var(--post-info-color);
+  font-family: var(--mono-font, monospace);
   flex: 0 0 auto;
 }
 
 .idea-list__entry-takeaway--empty {
-  opacity: 0.5;
+  color: var(--post-info-color);
   font-style: italic;
 }
 
@@ -103,8 +120,8 @@
 }
 
 .idea-card__title {
-  font-size: 1.35em;
-  line-height: 1.5em;
+  font-size: var(--page-title-size);
+  line-height: 1.3;
   font-weight: 600;
   margin: 0;
 }
@@ -112,7 +129,7 @@
 .idea-card__meta {
   font-size: 0.85rem;
   letter-spacing: 0.04em;
-  opacity: 0.65;
+  color: var(--post-info-color);
 }
 
 .idea-card__status {
@@ -129,9 +146,9 @@
 }
 
 .idea-card__question-glyph {
-  font-family: monospace;
+  font-family: var(--mono-font, monospace);
   font-size: 1.1rem;
-  opacity: 0.55;
+  color: var(--post-info-color);
   flex: 0 0 auto;
 }
 
@@ -142,6 +159,9 @@
 }
 
 /* ----- timeline ----- */
+
+/* dot: left 0.1rem + 7px wide -> centre at 0.1rem + 3.5px; the 1px line is
+   placed at 0.1rem + 3px so both share the same centre */
 
 .idea-card__timeline {
   margin: 0 0 3rem;
@@ -175,7 +195,7 @@
   position: absolute;
   top: 1.2rem;
   bottom: -0.5rem;
-  left: 0.4rem;
+  left: calc(0.1rem + 3px);
   width: 1px;
   background: currentColor;
   opacity: 0.2;
@@ -190,7 +210,7 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-weight: 600;
-  opacity: 0.7;
+  color: var(--post-info-color);
   margin-bottom: 0.3rem;
 }
 
@@ -209,7 +229,7 @@
 
 .idea-step__ai-excerpt {
   margin-top: 0.4rem;
-  opacity: 0.75;
+  color: var(--post-info-color);
   font-style: italic;
 }
 
@@ -220,19 +240,18 @@
 
 .idea-ai-full summary {
   cursor: pointer;
-  opacity: 0.55;
+  color: var(--post-info-color);
   letter-spacing: 0.02em;
 }
 
 .idea-ai-full summary:hover {
-  opacity: 0.85;
+  color: var(--font-color);
 }
 
 .idea-ai-full__body {
   margin-top: 0.6rem;
   padding: 0.6rem 0.8rem;
   border-left: 2px solid rgba(127, 127, 127, 0.3);
-  opacity: 0.85;
 }
 
 /* ----- key takeaway ----- */
@@ -249,7 +268,7 @@
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  opacity: 0.55;
+  color: var(--post-info-color);
   margin-bottom: 0.6rem;
 }
 
@@ -264,7 +283,7 @@
 
 .idea-card__tags {
   font-size: 0.85rem;
-  opacity: 0.75;
+  color: var(--post-info-color);
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
@@ -273,7 +292,6 @@
 
 .idea-card__tags-label {
   text-transform: lowercase;
-  opacity: 0.6;
   letter-spacing: 0.05em;
 }
 
@@ -282,6 +300,7 @@
   text-decoration: none;
 }
 
+/* the global a:hover border-bottom is the only underline (no double line) */
 .idea-card__tag:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
