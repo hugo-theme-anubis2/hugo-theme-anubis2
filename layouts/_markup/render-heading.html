@@ -1,8 +1,4 @@
-<h{{ .Level }} id="{{ .Anchor | safeURL }}" {{ if .Attributes.style }}style="{{ .Attributes.style | safeCSS }}"{{ end }}>
-<div>
-    <a href="#{{ .Anchor }}">
-        {{ range seq 2 .Level}}#{{end}}
-    </a>
-    {{ .Text | safeHTML }}
-</div>
-</h{{ .Level }}>
+{{- /* Self-link anchor sits directly inside <hN> (no block wrapper). It is
+       aria-hidden and out of the tab order, so the heading's accessible name is
+       just its text; the "#" is a single glyph for every level. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ with .Attributes.class }} class="{{ . }}"{{ end }}{{ with .Attributes.style }} style="{{ . | safeCSS }}"{{ end }}><a class="heading-anchor" href="#{{ .Anchor }}" aria-hidden="true" tabindex="-1">#</a> {{ .Text | safeHTML }}</h{{ .Level }}>

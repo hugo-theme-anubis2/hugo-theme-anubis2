@@ -1,1 +1,7 @@
-{{ $params := partial "params-helper.html" . }}<a href="{{ .Destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}{{ if $params.openInNewTab }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}</a>{{- /* Trim EOF */ -}}
+{{- /* openInNewTab only applies to external links: http(s) URLs whose host differs
+       from the site's (incl. protocol-relative //host). In-page anchors and same-site links stay in the same tab. */ -}}
+{{- $params := partial "params-helper.html" . -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $external := and $u.Host (ne (lower $u.Host) (lower (urls.Parse site.Home.Permalink).Host)) (in (slice "" "http" "https") $u.Scheme) -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if and $params.openInNewTab $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* Trim EOF */ -}}
