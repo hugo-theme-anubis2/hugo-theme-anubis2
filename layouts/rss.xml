@@ -57,12 +57,12 @@
       {{ .Summary | plainify | htmlEscape }}
       </description>
       <content:encoded>{{ .Content | html }}</content:encoded>
-      {{ range .Params.tags }}
+      {{ with .Params.tags }}{{ range (cond (reflect.IsSlice .) . (slice .)) }}
       <category>{{ . }}</category>
-      {{ end }}
-      {{ range .Params.categories }}
+      {{ end }}{{ end }}
+      {{ with .Params.categories }}{{ range (cond (reflect.IsSlice .) . (slice .)) }}
       <category>{{ . }}</category>
-      {{ end }}
+      {{ end }}{{ end }}
       <guid isPermaLink="true">{{ .Permalink }}</guid>
     </item>
     {{ end }}

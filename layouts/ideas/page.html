@@ -8,10 +8,10 @@
     </div>
     <div class="idea-card__meta">
       <time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-      {{- with index .Params.tags 0 }}
+      {{- with .Params.tags }}{{ with index (cond (reflect.IsSlice .) . (slice .)) 0 }}
         <span class="idea-card__meta-sep">&middot;</span>
         <span class="idea-card__primary-tag">{{ . }}</span>
-      {{- end }}
+      {{- end }}{{ end }}
       {{- with .Params.status }}
         <span class="idea-card__meta-sep">&middot;</span>
         <span class="idea-card__status idea-card__status--{{ . }}">{{ . }}</span>
@@ -32,16 +32,21 @@
 
   {{- with .Params.key_takeaway }}
   <section class="idea-card__takeaway">
-    <div class="idea-card__takeaway-label">key takeaway</div>
+    <div class="idea-card__takeaway-label">{{ i18n "keyTakeaway" }}</div>
     <p class="idea-card__takeaway-text">{{ . }}</p>
   </section>
   {{- end }}
 
   {{- with .Params.tags }}
   <footer class="idea-card__tags">
-    <span class="idea-card__tags-label">tags</span>
-    {{- range . }}
-      <a class="idea-card__tag p-category" href="{{ "tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>
+    <span class="idea-card__tags-label">{{ i18n "ideaTags" }}</span>
+    {{- range (cond (reflect.IsSlice .) . (slice .)) }}
+      {{- $term := site.GetPage (printf "/tags/%s" (string .)) }}
+      {{- if and $term (eq $term.Kind "term") }}
+      <a class="idea-card__tag p-category" href="{{ $term.RelPermalink }}">#{{ . }}</a>
+      {{- else }}
+      <span class="idea-card__tag p-category">#{{ . }}</span>
+      {{- end }}
     {{- end }}
   </footer>
   {{- end }}
