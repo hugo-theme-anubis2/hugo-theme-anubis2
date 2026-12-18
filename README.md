@@ -32,6 +32,21 @@ A minimal Hugo theme for personal blogs and technical writing, with readable cod
   <img src="images/mobile-article-dark.png" width="260" alt="Article with Mermaid diagrams on a 390-pixel phone viewport in dark mode">
 </p>
 
+## Who uses Anubis2
+
+- [Social Futures Lab Blog](https://social.cs.washington.edu/sfl-blog/), University of Washington
+- [Lucas M. Schnorr](https://www.inf.ufrgs.br/~schnorr/), UFRGS
+- [DarkXero Bytes](https://bytes.xerolinux.xyz/), XeroLinux
+- [Itsallcode Blog](https://blog.itsallcode.org/)
+- [This is ZX81.org.uk](https://www.zx81.org.uk/)
+- [Blog do Dunossauro](https://blog.dunossauro.com/)
+- [Chris Malek - Tech Writings](https://chrismalek.me/)
+- [Sam Searles-Bryant's blog](https://samueljsb.co.uk/blog/)
+- [Krokante Krab](https://krokantekrab.be/)
+- [Junyi's Lab](https://www.junyi.dev/), the maintainer's blog
+
+Using Anubis2 on your site? Open a pull request to add it here.
+
 ## Quick start
 
 Let a coding agent set it up for you, for example with [Claude Code](https://claude.com/claude-code):
