@@ -991,12 +991,13 @@ ul.footer-menu>li {
 }
 
 .highlight:hover .highlight-copy-btn {
-    display: inline-block;
+    opacity: 1;
     border: 1px solid var(--pre-border-color);
 }
 
 .highlight-copy-btn {
-    display: none;
+    /* hidden but still focusable: keep it in the Tab order */
+    opacity: 0;
     position: absolute;
     top: 0px;
     right: 0px;
@@ -1023,8 +1024,7 @@ ul.footer-menu>li {
 .highlight:focus-within .highlight-copy-btn,
 .highlight .highlight-copy-btn:focus,
 .highlight .highlight-copy-btn:focus-visible {
-    display: inline-block;
-    outline: none;
+    opacity: 1;
 }
 
 .highlight-copy-btn,
@@ -1036,7 +1036,7 @@ ul.footer-menu>li {
 /* Touch devices: show button without hover */
 @media (hover: none) and (pointer: coarse) {
     .highlight .highlight-copy-btn {
-        display: inline-block;
+        opacity: 1;
     }
 }
 

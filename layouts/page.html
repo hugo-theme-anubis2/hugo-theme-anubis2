@@ -31,8 +31,8 @@
         {{ if gt $readNextPosts 0 }}
             {{ $related := (where (site.RegularPages.Related .) "Params.private" "ne" true) | first $readNextPosts }}
             {{ with $related }}
-                <h3 class="read-next-title noselect">{{ i18n "readNext" }}</h3>
-                <ul class="read-next-posts noselect">
+                <h3 class="read-next-title">{{ i18n "readNext" }}</h3>
+                <ul class="read-next-posts">
                     {{ range . }}
                     <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
                     {{ end }}

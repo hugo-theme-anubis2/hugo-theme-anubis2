@@ -4,6 +4,40 @@
 {{ $label := $params.services.utterances.label | default "" }}
 {{ $issue := $params.services.utterances.issueterm }}
 
+{{ if or (not $theme) (eq $theme "preferred-color-scheme") }}
+{{/* Follow the site's color mode (including the theme switcher) instead of
+     only the operating system preference. */}}
+<script>
+(function () {
+        function siteTheme() {
+                var theme = document.documentElement.getAttribute("data-theme");
+                if (theme !== "dark" && theme !== "light") {
+                        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                }
+                return "github-" + theme;
+        }
+
+        var current = document.currentScript;
+        var s = document.createElement("script");
+        s.src = "https://utteranc.es/client.js";
+        s.setAttribute("repo", "{{ $repo }}");
+        s.setAttribute("theme", siteTheme());
+        s.setAttribute("label", "{{ $label }}");
+        s.setAttribute("issue-term", "{{ $issue }}");
+        s.setAttribute("crossorigin", "anonymous");
+        s.async = true;
+        current.parentNode.insertBefore(s, current.nextSibling);
+
+        function sync() {
+                var iframe = document.querySelector("iframe.utterances-frame");
+                if (!iframe || !iframe.contentWindow) return;
+                iframe.contentWindow.postMessage({ type: "set-theme", theme: siteTheme() }, "https://utteranc.es");
+        }
+        document.body.addEventListener("dark-theme-set", sync);
+        document.body.addEventListener("light-theme-set", sync);
+})();
+</script>
+{{ else }}
 <script src="https://utteranc.es/client.js"
         repo="{{ $repo }}"
         theme="{{ $theme }}"
@@ -12,3 +46,4 @@
         crossorigin="anonymous"
         async>
 </script>
+{{ end }}

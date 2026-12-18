@@ -1,23 +1,63 @@
 {{ $params := partial "params-helper.html" . }}
 {{ $theme := "preferred_color_scheme" }}
-{{ $mapping := $params.services.giscus.datamapping | default "og:title" }} 
-{{ $language := $params.services.giscus.language | default "en" }} 
-{{ $lazyload := $params.services.giscus.lazyload | default false }} 
+{{ $mapping := $params.services.giscus.datamapping | default "og:title" }}
+{{ $fallbackLanguage := $params.services.giscus.language | default "en" }}
+{{ $lazyload := $params.services.giscus.lazyload | default false }}
+
+{{/* Follow the page language: map the Hugo language code to a giscus locale,
+     falling back to the configured `language` (default "en"). */}}
+{{ $giscusLangs := slice "ar" "be" "bg" "ca" "cs" "da" "de" "en" "eo" "es" "fa" "fr" "gr" "he" "hu" "id" "it" "ja" "kh" "ko" "nl" "pl" "pt" "ro" "ru" "th" "tr" "uk" "uz" "vi" "zh-CN" "zh-HK" "zh-TW" }}
+{{ $giscusAliases := dict "zh" "zh-CN" "zh-cn" "zh-CN" "zh-hans" "zh-CN" "zh-sg" "zh-CN" "zh-tw" "zh-TW" "zh-hant" "zh-TW" "tw" "zh-TW" "zh-hk" "zh-HK" "zh-mo" "zh-HK" "el" "gr" "km" "kh" }}
+{{ $pageLang := lower .Language.Lang }}
+{{ $pageBase := index (split $pageLang "-") 0 }}
+{{ $language := $fallbackLanguage }}
+{{ with index $giscusAliases $pageLang }}
+  {{ $language = . }}
+{{ else }}
+  {{ if in $giscusLangs $pageLang }}
+    {{ $language = $pageLang }}
+  {{ else if in $giscusLangs $pageBase }}
+    {{ $language = $pageBase }}
+  {{ end }}
+{{ end }}
 
 <script>
-        function detectCurrentScheme2() {
-                const defaultTheme = "{{ $params.colorTheme }}";
-                if (localStorage !== null && localStorage.getItem("user-color-scheme")) {
-                        return localStorage.getItem("user-color-scheme");
+(function () {
+        function detectGiscusTheme() {
+                var theme = document.documentElement.getAttribute("data-theme");
+                if (theme === "dark" || theme === "light") {
+                        return theme;
                 }
+                var defaultTheme = "{{ $params.colorTheme }}";
                 if (defaultTheme === "dark" || defaultTheme === "light") {
                         return defaultTheme;
                 }
-                return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
 
-        let giscusTheme = detectCurrentScheme2();
-        let giscusAttributes = {
+        // giscus' client.js reads localStorage unguarded and aborts when storage
+        // is disabled (SecurityError). Provide a per-page in-memory fallback so
+        // the comments still load (sign-in just won't persist).
+        (function ensureStorage() {
+                try {
+                        window.localStorage.getItem("giscus-session");
+                        return;
+                } catch (e) {}
+                var data = {};
+                var memoryStorage = {
+                        getItem: function (k) { return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; },
+                        setItem: function (k, v) { data[k] = String(v); },
+                        removeItem: function (k) { delete data[k]; },
+                        clear: function () { data = {}; },
+                        key: function (i) { var keys = Object.keys(data); return i < keys.length ? keys[i] : null; },
+                        get length() { return Object.keys(data).length; }
+                };
+                try {
+                        Object.defineProperty(window, "localStorage", { configurable: true, value: memoryStorage });
+                } catch (e) {}
+        })();
+
+        var giscusAttributes = {
                 src: "https://giscus.app/client.js",
                 "data-repo": "{{- $params.services.giscus.repo -}}",
                 "data-repo-id": "{{- $params.services.giscus.repoid -}}",
@@ -28,14 +68,19 @@
                 "data-reactions-enabled": "1",
                 "data-emit-metadata": "0",
                 "data-input-position": "bottom",
-                "data-theme": giscusTheme,
+                "data-theme": detectGiscusTheme(),
                 "data-lang": "{{ $language }}",
+                {{- if $lazyload }}
+                "data-loading": "lazy",
+                {{- end }}
                 crossorigin: "anonymous",
-                lazyload: "{{ $lazyload }}",
                 async: true,
         };
-        let main = document.querySelector("main");
-        let giscusScript = document.createElement("script");
-        Object.entries(giscusAttributes).forEach(([key, value]) => giscusScript.setAttribute(key, value));
+        var main = document.querySelector("main");
+        var giscusScript = document.createElement("script");
+        Object.keys(giscusAttributes).forEach(function (key) {
+                giscusScript.setAttribute(key, giscusAttributes[key]);
+        });
         main.appendChild(giscusScript);
+})();
 </script>

@@ -118,3 +118,18 @@ pagination:
 
 pageXOfY:
   other: "第 {{ .Current }} / {{ .Total }} 頁"
+# --- interaction ---
+copyCode:
+  other: "複製程式碼"
+
+copied:
+  other: "已複製到剪貼簿"
+
+copyFailed:
+  other: "複製失敗"
+
+switchToDarkTheme:
+  other: "切換至深色主題"
+
+switchToLightTheme:
+  other: "切換至淺色主題"

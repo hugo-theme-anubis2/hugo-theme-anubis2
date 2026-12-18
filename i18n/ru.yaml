@@ -127,3 +127,18 @@ pagination:
 
 pageXOfY:
   other: "Страница {{ .Current }} из {{ .Total }}"
+# --- interaction ---
+copyCode:
+  other: "Копировать код"
+
+copied:
+  other: "Скопировано в буфер обмена"
+
+copyFailed:
+  other: "Не удалось скопировать"
+
+switchToDarkTheme:
+  other: "Переключить на тёмную тему"
+
+switchToLightTheme:
+  other: "Переключить на светлую тему"

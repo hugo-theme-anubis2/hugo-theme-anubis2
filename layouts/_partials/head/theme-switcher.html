@@ -2,77 +2,118 @@
 
 {{ if or (eq $params.enableColorThemeSwitcher true) (eq $params.colorTheme "auto") }}
     <script>
-        const STORAGE_KEY = 'user-color-scheme'
-        const defaultTheme = "{{ $params.colorTheme }}"
+    (function () {
+        var STORAGE_KEY = 'user-color-scheme';
+        var defaultTheme = "{{ $params.colorTheme }}";
+        var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        var currentTheme;
+        var switchButton;
+        // Fallback for the current tab when localStorage is unavailable
+        // (disabled storage throws SecurityError on access).
+        var memoryChoice = null;
 
-        let currentTheme
-        let switchButton
-        let autoDefinedScheme = window.matchMedia('(prefers-color-scheme: dark)')
-
-        function switchTheme(e) {
-            currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
-            if (localStorage) localStorage.setItem(STORAGE_KEY, currentTheme);
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            changeGiscusTheme(currentTheme);
-            document.body.dispatchEvent(new CustomEvent(currentTheme + "-theme-set"));
+        function isTheme(t) {
+            return t === 'light' || t === 'dark';
         }
 
-        const autoChangeScheme = e => {
-            currentTheme = e.matches ? 'dark' : 'light'
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            changeGiscusTheme(currentTheme);
-            document.body.dispatchEvent(new CustomEvent(currentTheme + "-theme-set"));
+        function readStored() {
+            try {
+                var v = window.localStorage.getItem(STORAGE_KEY);
+                return isTheme(v) ? v : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function writeStored(v) {
+            try {
+                window.localStorage.setItem(STORAGE_KEY, v);
+            } catch (e) {}
+        }
+
+        function systemTheme() {
+            return media && media.matches ? 'dark' : 'light';
+        }
+
+        // A manual choice always wins; otherwise use the configured default,
+        // and in "auto" mode follow the operating system.
+        function preferredTheme() {
+            var chosen = readStored() || memoryChoice;
+            if (chosen) return chosen;
+            if (isTheme(defaultTheme)) return defaultTheme;
+            return systemTheme();
+        }
+
+        function updateButton() {
+            if (!switchButton) return;
+            var label = switchButton.getAttribute(currentTheme === 'dark' ? 'data-label-light' : 'data-label-dark');
+            if (label) {
+                switchButton.setAttribute('aria-label', label);
+                switchButton.setAttribute('title', label);
+            }
+        }
+
+        function changeGiscusTheme(theme) {
+            var iframe = document.querySelector('iframe.giscus-frame');
+            if (!iframe || !iframe.contentWindow) return;
+            iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+        }
+
+        function applyTheme(theme) {
+            var changed = theme !== currentTheme;
+            currentTheme = theme;
+            document.documentElement.setAttribute('data-theme', theme);
+            updateButton();
+            if (!changed) return;
+            changeGiscusTheme(theme);
+            if (document.body) {
+                document.body.dispatchEvent(new CustomEvent(theme + '-theme-set'));
+            }
+        }
+
+        function switchTheme() {
+            var next = (currentTheme === 'dark') ? 'light' : 'dark';
+            memoryChoice = next;
+            writeStored(next);
+            applyTheme(next);
+        }
+
+        function onSystemChange() {
+            // Only follow the OS when the user has not picked a theme manually.
+            if (defaultTheme === 'auto' && !readStored() && !memoryChoice) {
+                applyTheme(systemTheme());
+            }
         }
 
         document.addEventListener('DOMContentLoaded', function () {
-            switchButton = document.querySelector('#theme-toggle')
-            currentTheme = detectCurrentScheme()
-
-            if (currentTheme === 'auto') {
-                autoChangeScheme(autoDefinedScheme);
-                if (typeof autoDefinedScheme.addEventListener === 'function') {
-                  autoDefinedScheme.addEventListener('change', autoChangeScheme);
-                } else if (typeof autoDefinedScheme.addListener === 'function') { // Safari < 14
-                  autoDefinedScheme.addListener(autoChangeScheme);
-                }
-            } else {
-                document.documentElement.setAttribute('data-theme', currentTheme)
-            }
+            switchButton = document.querySelector('#theme-toggle');
+            currentTheme = null;
+            // Fire the initial *-theme-set event like before, so listeners
+            // (e.g. mermaid) receive the starting theme.
+            applyTheme(preferredTheme());
 
             if (switchButton) {
-                switchButton.addEventListener('click', switchTheme, false)
+                switchButton.addEventListener('click', switchTheme, false);
             }
 
-            showContent();
-        })
-
-        function detectCurrentScheme() {
-            if (localStorage !== null && localStorage.getItem(STORAGE_KEY)) {
-                return localStorage.getItem(STORAGE_KEY)
+            if (media) {
+                if (typeof media.addEventListener === 'function') {
+                    media.addEventListener('change', onSystemChange);
+                } else if (typeof media.addListener === 'function') { // Safari < 14
+                    media.addListener(onSystemChange);
+                }
             }
-            if (defaultTheme) {
-                return defaultTheme
-            }
-            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
 
-        function showContent() {
+            // Keep other open tabs in sync with a choice made in this one.
+            window.addEventListener('storage', function (e) {
+                if (e.key === STORAGE_KEY || e.key === null) {
+                    applyTheme(preferredTheme());
+                }
+            });
+
             document.body.style.visibility = 'visible';
             document.body.style.opacity = 1;
-        }
-
-        function changeGiscusTheme (theme) {
-            function sendMessage(message) {
-              const iframe = document.querySelector('iframe.giscus-frame');
-              if (!iframe) return;
-              iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
-            }
-
-            sendMessage({
-              setConfig: {
-                theme: theme
-              }
-            });
-        }
+        });
+    })();
     </script>
 {{ end }}

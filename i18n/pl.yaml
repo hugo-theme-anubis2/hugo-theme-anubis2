@@ -121,3 +121,18 @@ pagination:
 
 pageXOfY:
   other: "Strona {{ .Current }} z {{ .Total }}"
+# --- interaction ---
+copyCode:
+  other: "Kopiuj kod"
+
+copied:
+  other: "Skopiowano do schowka"
+
+copyFailed:
+  other: "Nie udało się skopiować"
+
+switchToDarkTheme:
+  other: "Przełącz na ciemny motyw"
+
+switchToLightTheme:
+  other: "Przełącz na jasny motyw"

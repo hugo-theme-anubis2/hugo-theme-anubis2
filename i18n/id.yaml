@@ -118,3 +118,18 @@ pagination:
 
 pageXOfY:
   other: "Halaman {{ .Current }} dari {{ .Total }}"
+# --- interaction ---
+copyCode:
+  other: "Salin kode"
+
+copied:
+  other: "Disalin ke papan klip"
+
+copyFailed:
+  other: "Gagal menyalin"
+
+switchToDarkTheme:
+  other: "Beralih ke tema gelap"
+
+switchToLightTheme:
+  other: "Beralih ke tema terang"

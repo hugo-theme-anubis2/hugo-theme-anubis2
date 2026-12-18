@@ -119,3 +119,18 @@ pagination:
 
 pageXOfY:
   other: "Page {{ .Current }} of {{ .Total }}"
+# --- interaction ---
+copyCode:
+  other: "কোড কপি করুন"
+
+copied:
+  other: "ক্লিপবোর্ডে কপি হয়েছে"
+
+copyFailed:
+  other: "কপি করা যায়নি"
+
+switchToDarkTheme:
+  other: "ডার্ক থিমে যান"
+
+switchToLightTheme:
+  other: "লাইট থিমে যান"

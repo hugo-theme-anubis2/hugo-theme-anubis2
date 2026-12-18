@@ -73,7 +73,7 @@
     var defaultTheme = "{{ $params.colorTheme }}";
     var theme;
     try { theme = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-    if (!theme) {
+    if (theme !== 'light' && theme !== 'dark') {
       theme = (defaultTheme && defaultTheme !== 'auto')
         ? defaultTheme
         : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -86,7 +86,7 @@
 {{- /* All theme styles as one render-blocking request (order matters). ideas.css
        is small and shares the bundle so every page hits the same cached file. */}}
 {{- $styles := slice }}
-{{- range slice "main" "light" "dark" "shortcodes" "ideas" "figures" "footnotes" "links" "typography" }}
+{{- range slice "main" "light" "dark" "shortcodes" "ideas" "figures" "footnotes" "links" "typography" "post-icon" "templates" "interaction" "print" }}
   {{- with resources.Get (printf "css/%s.css" .) }}{{ $styles = $styles | append . }}{{ end }}
 {{- end }}
 {{- with $styles }}
@@ -99,6 +99,7 @@
 {{ partial "features/custom-css.html" . }}
 
 {{ if $params.enableCopyCodeButton }}
+    <script type="application/json" id="anubis2-copy-code-i18n">{{ dict "copy" (i18n "copyCode") "copied" (i18n "copied") "failed" (i18n "copyFailed") | jsonify | safeJS }}</script>
     {{ partial "resource.html" (dict "context" . "type" "js" "filename" "js/copy-code.js") }}
 {{ end }}
 
