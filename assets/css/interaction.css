@@ -92,19 +92,26 @@ html[data-theme="dark"] #theme-toggle .theme-icon-dark {
 }
 
 .toc > summary {
-    cursor: zoom-in;
-}
-
-.toc[open] > summary {
-    cursor: zoom-out;
+    cursor: pointer;
 }
 
 /* ---------- Code copy button ---------- */
-/* Reserve a strip above the code so the button never covers the first line
-   (also when it is always visible on touch screens). */
-.highlight.has-copy-btn {
-    padding-top: 26px;
-    background-color: var(--copy-btn-bg, transparent);
+/* Keep the button off the code text. With a mouse the button only appears on
+   hover/focus, so the code just keeps clear space on the right; touch screens
+   show the button all the time, so they get a strip above the code instead. */
+.highlight.has-copy-btn pre {
+    padding-right: 40px;
+}
+
+@media (hover: none) {
+    .highlight.has-copy-btn {
+        padding-top: 26px;
+        background-color: var(--copy-btn-bg, transparent);
+    }
+
+    .highlight.has-copy-btn pre {
+        padding-right: revert;
+    }
 }
 
 .highlight.has-copy-btn .highlight-copy-btn {

@@ -851,15 +851,16 @@ article video {
     gap: 4px;
 }
 
-/* 44x44 target around the 16px icon; the negative block margin keeps the
-   footer row as tall as the text */
+/* 32x32 target around the 16px icon (above the 24px WCAG 2.5.8 minimum)
+   without widening the footer row enough to wrap it on small screens; the
+   negative block margin keeps the row as tall as the text */
 .footer-stat-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    margin-block: -14px;
+    min-width: 32px;
+    min-height: 32px;
+    margin-block: -8px;
     border-bottom: none;
     cursor: pointer;
     color: var(--pagination-link-color);
