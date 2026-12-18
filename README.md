@@ -18,14 +18,15 @@ A minimal Hugo theme for personal blogs and technical writing, with readable cod
 - Giscus, Disqus, and Utterances comments; Google Analytics and Umami integration.
 - Mobile reading layouts: single-row scrollable navigation, responsive titles, and independently scrolling code blocks and wide tables.
 - Figure captions, smaller muted footnotes, and subtle icons on article text links.
+- Open Graph, Twitter card, and JSON-LD metadata, plus a print stylesheet.
 
-The mobile and article styling improvements are included in **v1.9.0**. See the [release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.9.0) for changes and upgrade guidance.
+The current release is **v1.10.0**, with accessibility, dark-mode, and metadata fixes and MathJax/Mermaid loaded once per page. See the [release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.10.0) for changes and upgrade guidance.
 
 <img src="images/mobile-light.jpg" width="320" alt="Anubis2 example article at a 390-pixel phone viewport, with single-row navigation, a responsive title, and wrapped metadata">
 
 ## Quick start
 
-Install [Hugo](https://gohugo.io/installation/) and Git. The quick start and both example configurations have been verified with **Hugo extended 0.167.0**. This is a tested version, not a claimed minimum; older versions have not been validated as part of this update. The built-in styles use plain CSS. Additional Sass requirements are described below.
+Install [Hugo](https://gohugo.io/installation/) and Git. The theme requires **Hugo 0.158.0 or later** (declared as `min_version` in `theme.toml`); the quick start and both example configurations are verified with **Hugo 0.172.4**, the version pinned in `netlify.toml`. The built-in styles use plain CSS, so the standard Hugo edition is enough. Additional Sass requirements are described below.
 
 ### Create a site and install the theme
 
@@ -37,6 +38,20 @@ git submodule add https://github.com/hugo-theme-anubis2/hugo-theme-anubis2.git t
 ```
 
 For an existing Hugo site, run only the submodule command from the site root; initialize Git first if needed.
+
+Alternatively, install the theme as a [Hugo Module](https://gohugo.io/hugo-modules/use-modules/) (requires Go). Initialize your site as a module, then import the theme instead of setting `theme = "anubis2"`:
+
+```bash
+hugo mod init github.com/your-name/my-blog
+```
+
+```toml
+[module]
+[[module.imports]]
+path = "github.com/hugo-theme-anubis2/hugo-theme-anubis2"
+```
+
+With modules, the theme is not under `themes/anubis2`: copy an example configuration from the repository and remove its `theme` line.
 
 For a new site, replace the generated configuration with the minimal example:
 
@@ -132,39 +147,11 @@ article.post .content a[href]::after {
 Plain CSS needs no Sass compiler. For custom `.scss` or `.sass` assets, install [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) on both your development and build hosts, and add these settings to `[params.anubis2]`:
 
 ```toml
-csstranspiler = "dartsass"
+csstranspiler = "dartsass" # the default
 customcss = ["css/custom.scss"]
 ```
 
-The theme's compatibility default is `libsass`, which requires Hugo extended. Hugo deprecated LibSass in v0.153.0; use Dart Sass for new Sass customizations. The full example keeps its Sass demonstration commented out so it can build without an additional compiler.
-
-## Updating
-
-From your site's root, update only this theme:
-
-```bash
-git submodule update --remote themes/anubis2
-hugo
-```
-
-Review the site locally with `hugo server -D`. Once satisfied, commit the updated theme reference so deployments use the same revision:
-
-```bash
-git add themes/anubis2
-git commit -m "chore: update Anubis2 theme"
-```
-
-This follows the submodule's configured branch, or the remote's default branch when none is configured. To keep builds reproducible, commit the reference rather than running `--remote` during every deployment.
-
-## Troubleshooting and migration
-
-- **New post missing:** preview with `hugo server -D`, or set `draft = false` (TOML) / `draft: false` (YAML) for publication. Future-dated posts need `--buildFuture` when previewing.
-- **Theme not found after cloning:** run `git submodule update --init --recursive`.
-- **Deprecated top-level theme parameters:** move settings such as `params.colorTheme` into `params.anubis2`. Consult [PARAMS.md](PARAMS.md) for renamed options; capitalization alone is not the migration issue.
-- **LibSass warning:** use plain CSS, or install Dart Sass and set `csstranspiler = "dartsass"`.
-- **Raw HTML omitted:** enable `[markup.goldmark.renderer] unsafe = true` if you want raw HTML in your Markdown, including HTML figures. Both example configurations enable this setting.
-- **Math not rendered:** set `math: true` in the page front matter, or enable `enablemathglobally` under `params.anubis2`.
-- **Analytics absent in local preview:** analytics are injected only in production builds. Use `hugo --environment production` to inspect that output.
+The default transpiler is `dartsass`, so setting it explicitly is optional. LibSass was deprecated in Hugo v0.153.0 and removed in v0.170.0; `csstranspiler = "libsass"` only works on older Hugo extended builds. If a `.scss` or `.sass` file cannot be compiled, the build stops with an explanatory error. The full example keeps its Sass demonstration commented out so it can build without an additional compiler.
 
 ## Contributing
 
