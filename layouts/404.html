@@ -1,8 +1,15 @@
-{{ define "main"}}
-<main id="main">
-    <div>
-        <h1 id="title"><a href="{{ site.BaseURL | relLangURL }}">Go Home</a></h1>
-        Sorry, this Page is not available.
+{{ define "main" }}
+    {{- /* baseof.html already provides <main id="main">; do not nest another one. */}}
+    <div class="not-found">
+        <h1 class="post-title">{{ i18n "notFoundTitle" }}</h1>
+        <p>{{ i18n "notFoundDesc" }}</p>
+        <ul class="not-found__links">
+            <li><a href="{{ site.Home.RelPermalink }}">{{ i18n "notFoundGoHome" }}</a></li>
+            {{- range first 1 site.Params.mainSections }}
+                {{- with site.GetPage . }}
+            <li><a href="{{ .RelPermalink }}">{{ i18n "notFoundBrowse" (dict "Section" .LinkTitle) }}</a></li>
+                {{- end }}
+            {{- end }}
+        </ul>
     </div>
-</main>
 {{ end }}

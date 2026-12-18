@@ -2,7 +2,7 @@
 <div class="idea-list">
 
   <header class="idea-list__header">
-    <h1 class="idea-list__title">{{ .Title | lower }}</h1>
+    <h1 class="idea-list__title">{{ .Title }}</h1>
     <div class="idea-list__intro">{{ .Content }}</div>
   </header>
 
@@ -16,10 +16,10 @@
             <span class="idea-list__meta-sep">&middot;</span>
             <span class="idea-list__status idea-list__status--{{ . }}">{{ . }}</span>
           {{- end }}
-          {{- with index .Params.tags 0 }}
+          {{- with .Params.tags }}{{ with index (cond (reflect.IsSlice .) . (slice .)) 0 }}
             <span class="idea-list__meta-sep">&middot;</span>
             <span class="idea-list__primary-tag">#{{ . }}</span>
-          {{- end }}
+          {{- end }}{{ end }}
         </div>
         <h2 class="idea-list__entry-title p-name">{{ .Title }}</h2>
         {{- with .Params.question }}
@@ -33,7 +33,7 @@
           {{- with .Params.key_takeaway }}
             <span>{{ . }}</span>
           {{- else }}
-            <span class="idea-list__entry-takeaway--empty">&mdash; still raw</span>
+            <span class="idea-list__entry-takeaway--empty">&mdash; {{ i18n "ideaStillRaw" }}</span>
           {{- end }}
         </div>
       </a>

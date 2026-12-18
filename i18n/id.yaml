@@ -46,3 +46,75 @@ pageNumber:
 
 rssDescription:
   other: "Tulisan terbaru di {{ .Title }}"
+# --- templates ---
+lastMod:
+  other: "Terakhir diubah:"
+
+videoIsNotSupported:
+  other: "Peramban Anda tidak mendukung video"
+
+toggleTheme:
+  other: "Ganti tema warna"
+
+humanDeclTitle:
+  other: "Pernyataan ditulis manusia"
+
+humanDeclDesc:
+  other: "Penulis menyatakan artikel ini ditulis oleh manusia; data dan pernyataan utamanya tidak dihasilkan AI (AI hanya dipakai untuk merapikan kalimat)."
+
+author:
+  other: "penulis"
+
+Authors:
+  other: "Penulis"
+
+toAllAuthors:
+  other: "ke semua penulis"
+
+tableOfContents:
+  other: "Daftar Isi"
+
+notFoundTitle:
+  other: "Halaman tidak ditemukan"
+
+notFoundDesc:
+  other: "Maaf, halaman yang Anda cari tidak ada atau telah dipindahkan."
+
+notFoundGoHome:
+  other: "Ke beranda"
+
+notFoundBrowse:
+  other: "Jelajahi {{ .Section }}"
+
+privatePageTitle:
+  other: "Halaman pribadi"
+
+privatePageDesc:
+  other: "Halaman ini bersifat pribadi."
+
+keyTakeaway:
+  other: "key takeaway"
+
+ideaTags:
+  other: "tags"
+
+ideaStillRaw:
+  other: "still raw"
+
+showFullResponse:
+  other: "tampilkan respons lengkap"
+
+viewStatistics:
+  other: "Lihat statistik situs"
+
+postCount:
+  other: "{{ .Count }} tulisan"
+
+noPosts:
+  other: "Belum ada tulisan"
+
+pagination:
+  other: "Navigasi halaman"
+
+pageXOfY:
+  other: "Halaman {{ .Current }} dari {{ .Total }}"

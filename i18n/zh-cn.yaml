@@ -61,3 +61,60 @@ pageNumber:
 
 rssDescription:
   other: "{{ .Title }} 的最新文章"
+# --- templates ---
+lastMod:
+  other: "最后修改于"
+
+videoIsNotSupported:
+  other: "你的浏览器不支持播放视频"
+
+Authors:
+  other: "作者"
+
+tableOfContents:
+  other: "目录"
+
+notFoundTitle:
+  other: "页面不存在"
+
+notFoundDesc:
+  other: "抱歉，你访问的页面不存在或已被移动。"
+
+notFoundGoHome:
+  other: "返回首页"
+
+notFoundBrowse:
+  other: "浏览{{ .Section }}"
+
+privatePageTitle:
+  other: "私密页面"
+
+privatePageDesc:
+  other: "此页面为私密内容。"
+
+keyTakeaway:
+  other: "要点"
+
+ideaTags:
+  other: "标签"
+
+ideaStillRaw:
+  other: "尚未成形"
+
+showFullResponse:
+  other: "展开完整回答"
+
+viewStatistics:
+  other: "查看站点统计"
+
+postCount:
+  other: "共 {{ .Count }} 篇文章"
+
+noPosts:
+  other: "暂无文章"
+
+pagination:
+  other: "分页"
+
+pageXOfY:
+  other: "第 {{ .Current }} / {{ .Total }} 页"

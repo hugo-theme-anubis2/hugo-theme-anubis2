@@ -46,3 +46,77 @@ pageNumber:
 
 rssDescription:
   other: "Articles récents sur {{ .Title }}"
+# --- templates ---
+lastMod:
+  other: "Dernière modification :"
+
+videoIsNotSupported:
+  other: "Votre navigateur ne prend pas en charge la vidéo"
+
+toggleTheme:
+  other: "Changer le thème de couleur"
+
+humanDeclTitle:
+  other: "Déclaration de rédaction humaine"
+
+humanDeclDesc:
+  other: "L’auteur déclare que cet article a été rédigé par un humain ; ses données et affirmations essentielles ne sont pas générées par une IA (l’IA n’a servi qu’à polir la formulation)."
+
+author:
+  other: "auteur"
+
+Authors:
+  other: "Auteurs"
+
+toAllAuthors:
+  other: "vers tous les auteurs"
+
+tableOfContents:
+  other: "Table des matières"
+
+notFoundTitle:
+  other: "Page introuvable"
+
+notFoundDesc:
+  other: "Désolé, la page que vous cherchez n’existe pas ou a été déplacée."
+
+notFoundGoHome:
+  other: "Aller à l’accueil"
+
+notFoundBrowse:
+  other: "Parcourir {{ .Section }}"
+
+privatePageTitle:
+  other: "Page privée"
+
+privatePageDesc:
+  other: "Cette page est privée."
+
+keyTakeaway:
+  other: "key takeaway"
+
+ideaTags:
+  other: "tags"
+
+ideaStillRaw:
+  other: "still raw"
+
+showFullResponse:
+  other: "afficher la réponse complète"
+
+viewStatistics:
+  other: "Voir les statistiques du site"
+
+postCount:
+  one: "{{ .Count }} article"
+  many: "{{ .Count }} articles"
+  other: "{{ .Count }} articles"
+
+noPosts:
+  other: "Aucun article pour le moment"
+
+pagination:
+  other: "Pagination"
+
+pageXOfY:
+  other: "Page {{ .Current }} sur {{ .Total }}"

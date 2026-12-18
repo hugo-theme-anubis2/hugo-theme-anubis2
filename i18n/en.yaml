@@ -73,3 +73,55 @@ pageNumber:
 
 rssDescription:
   other: "Recent posts on {{ .Title }}"
+# --- templates ---
+Authors:
+  other: "Authors"
+
+tableOfContents:
+  other: "Table of Contents"
+
+notFoundTitle:
+  other: "Page not found"
+
+notFoundDesc:
+  other: "Sorry, the page you are looking for does not exist or has been moved."
+
+notFoundGoHome:
+  other: "Go to the home page"
+
+notFoundBrowse:
+  other: "Browse {{ .Section }}"
+
+privatePageTitle:
+  other: "Private page"
+
+privatePageDesc:
+  other: "This page is private."
+
+keyTakeaway:
+  other: "key takeaway"
+
+ideaTags:
+  other: "tags"
+
+ideaStillRaw:
+  other: "still raw"
+
+showFullResponse:
+  other: "show full response"
+
+viewStatistics:
+  other: "View site statistics"
+
+postCount:
+  one: "{{ .Count }} post"
+  other: "{{ .Count }} posts"
+
+noPosts:
+  other: "No posts yet"
+
+pagination:
+  other: "Pagination"
+
+pageXOfY:
+  other: "Page {{ .Current }} of {{ .Total }}"

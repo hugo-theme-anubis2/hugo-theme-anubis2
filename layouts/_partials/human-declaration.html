@@ -1,14 +1,13 @@
 {{/*
   Author's declaration of human authorship.
   Rendered when a post sets `humanDeclared: true` in its front matter.
-  Compact badge on its own line below the title; full statement shown as a
-  tooltip on hover. Meaning: the author declares the article is human-written
-  and its core data and statements are not AI-generated (AI polishing of
-  wording is allowed).
+  Compact badge next to the title; it is a <details> disclosure, so the full
+  statement is readable on click / tap / keyboard (not only as a hover tooltip).
+  Meaning: the author declares the article is human-written and its core
+  data and statements are not AI-generated (AI polishing of wording is allowed).
 */}}
-<aside class="human-decl" role="note" tabindex="0"
-       title="{{ i18n `humanDeclDesc` }}"
-       aria-label="{{ i18n `humanDeclTitle` }}. {{ i18n `humanDeclDesc` }}">
+<details class="human-decl-wrap">
+<summary class="human-decl">
     <span class="human-decl__seal" aria-hidden="true">
         {{/* Tabler Icons "certificate" (MIT). https://tabler.io/icons */}}
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
@@ -22,4 +21,6 @@
         </svg>
     </span>
     <span class="human-decl__title">{{ i18n "humanDeclTitle" }}</span>
-</aside>
+</summary>
+<p class="human-decl__desc">{{ i18n "humanDeclDesc" }}</p>
+</details>

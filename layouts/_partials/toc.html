@@ -10,7 +10,7 @@
   {{ if findRE "<li>" $tocContent }}
   <!-- we show the toc only if we have element in .TableOfContents -->
   <details class="toc noselect">
-    <summary>Table of Contents</summary>
+    <summary>{{ i18n "tableOfContents" }}</summary>
     <div class="inner">{{ .TableOfContents }}</div>
   </details>
   {{ end }}

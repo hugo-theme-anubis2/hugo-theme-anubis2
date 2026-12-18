@@ -19,33 +19,44 @@
     {{ end }}
 
     <a class="post-hidden-url u-url" href="{{ .RelPermalink }}">{{ .RelPermalink }}</a>
-    <a href="{{ site.BaseURL }}" class="p-name p-author post-hidden-author h-card" rel="me">{{ .Params.author | default site.Params.author }}</a>
+    {{- /* author may be a string, a list of strings, or a map like {name, email};
+           only the name is ever printed (never the email). */ -}}
+    {{- $author := .Params.author | default site.Params.author -}}
+    {{- $authorName := "" -}}
+    {{- if reflect.IsMap $author -}}
+        {{- $authorName = index $author "name" | default "" -}}
+    {{- else if reflect.IsSlice $author -}}
+        {{- $authorName = delimit $author ", " -}}
+    {{- else if $author -}}
+        {{- $authorName = string $author -}}
+    {{- end }}
+    {{ with $authorName }}
+    <a href="{{ site.BaseURL }}" class="p-name p-author post-hidden-author h-card" rel="me">{{ . }}</a>
+    {{ end }}
 
 
     <div class="post-taxonomies">
-        {{ if .Params.categories }}
-            <ul class="post-categories">
-                {{ range $cat_name := .Params.categories }}
-                    {{ $cat_url := (printf "/categories/%s" $cat_name | urlize ) }}
-                    <li><a href="{{ $cat_url }}">{{ $cat_name }}</a></li>
+        {{- /* Each value is shown as written in front matter and links to the real
+               term page of the current language (language prefix, baseURL
+               sub-path, URL-encoding). Scalars (tags: foo) are accepted; a value
+               without a term page (e.g. no "authors" taxonomy) is shown unlinked. */}}
+        {{ $page := . }}
+        {{ range slice (dict "tax" "categories" "class" "post-categories" "prefix" "")
+                       (dict "tax" "tags" "class" "post-tags" "prefix" "#")
+                       (dict "tax" "authors" "class" "post-authors" "prefix" "@") }}
+            {{ $cfg := . }}
+            {{ with index $page.Params $cfg.tax }}
+            <ul class="{{ $cfg.class }}">
+                {{ range (cond (reflect.IsSlice .) . (slice .)) }}
+                    {{ $term := site.GetPage (printf "/%s/%s" $cfg.tax (string .)) }}
+                    {{ if and $term (eq $term.Kind "term") }}
+                    <li><a href="{{ $term.RelPermalink }}">{{ $cfg.prefix }}{{ . }}</a></li>
+                    {{ else }}
+                    <li>{{ $cfg.prefix }}{{ . }}</li>
+                    {{ end }}
                 {{ end }}
             </ul>
-        {{ end }}
-        {{ if .Params.tags }}
-            <ul class="post-tags">
-                {{ range $tag_name := .Params.tags }}
-                    {{ $tag_url := (printf "/tags/%s" ($tag_name | urlize)) }}
-                    <li><a href="{{ $tag_url }}">#{{ $tag_name }}</a></li>
-                {{ end }}
-            </ul>
-        {{ end }}
-        {{ if .Params.authors }}
-            <ul class="post-authors">
-                {{ range $author_name := .Params.authors }}
-                    {{ $author := (site.GetPage (printf "/authors/%s" $author_name | urlize )) }}
-                    <li><a href="{{ $author.RelPermalink }}">@{{ $author_name }}</a></li>
-                {{ end }}
-            </ul>
+            {{ end }}
         {{ end }}
     </div>
 </div>

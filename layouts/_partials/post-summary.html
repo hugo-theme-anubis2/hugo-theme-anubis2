@@ -1,29 +1,15 @@
 {{ if .Params.private }}
     <div class="private-page">
-        <h1>Private Page</h1>
-        <p>This page is private.</p>
+        <h1>{{ i18n "privatePageTitle" }}</h1>
+        <p>{{ i18n "privatePageDesc" }}</p>
     </div>
 {{ else }}
     <article class="post-list h-feed post-card">
         <div class="post-header">
             <header>
-                {{ $random := (md5 .Title) }}
-                {{ $iconPath := printf "%sicon.svg" .File.Dir }}
-                {{ if fileExists $iconPath }}
-                    <style>
-                        .post-icon-{{ $random }}::before {
-                            display: inline-block;
-                            content: '';
-                            background: url("/{{ $iconPath }}");
-                            width: 1.2rem;
-                            height: 1.2rem;
-                            background-size: auto 100%;
-                            vertical-align: baseline;
-                            margin-right: 4px;
-                        }
-                    </style>
-                {{ end }}
-                <h2 class="p-name post-title{{ if .Params.favorite }} favorite{{end}}{{ if .Draft }} draft{{end}} {{ if fileExists $iconPath}}post-icon-{{$random}}{{end}}">
+                {{- /* bundle icon.svg -> CSS mask in currentColor, see assets/css/post-icon.css */}}
+                {{- $icon := .Resources.GetMatch "icon.svg" }}
+                <h2 class="p-name post-title{{ if .Params.favorite }} favorite{{end}}{{ if .Draft }} draft{{end}}{{ with $icon }} has-post-icon{{ end }}"{{ with $icon }} style="--post-icon: url({{ .RelPermalink }})"{{ end }}>
                     <a class="u-url" href="{{ .RelPermalink }}">{{ trim .Title " " | markdownify }}</a>
                 </h2>
             </header>
@@ -33,13 +19,21 @@
         {{ $params := partial "params-helper.html" . }}
         {{ if $params.enableSummary }}
             <div class="content post-summary p-summary">
-                {{ .Summary | safeHTML }}
+                {{- /* The summary repeats the start of the article on list pages: drop
+                       footnote references (their targets are not in the summary and
+                       their ids would be duplicated) and heading ids / anchors. */}}
+                {{- $summary := string .Summary }}
+                {{- $summary = replaceRE `(?s)<sup id="fnref[^"]*">.*?</sup>` "" $summary }}
+                {{- $summary = replaceRE `(?s)<div class="footnotes" role="doc-endnotes">.*?</div>` "" $summary }}
+                {{- $summary = replaceRE `(?s)<a class="heading-anchor"[^>]*>.*?</a>\s*` "" $summary }}
+                {{- $summary = replaceRE `<(h[1-6])([^>]*?)\s+id="[^"]*"` "<$1$2" $summary }}
+                {{ $summary | safeHTML }}
             </div>
         {{ end }}
         
         {{ if and (.Truncated) ($params.enableReadMoreButton) }}
             <div class="read-more">
-                <a class="u-url" href="{{ .RelPermalink }}">{{ i18n "readMore" }}</a>
+                <a class="u-url" href="{{ .RelPermalink }}" aria-label="{{ i18n "readMore" }}: {{ .Title | markdownify | plainify }}">{{ i18n "readMore" }}</a>
             </div>
         {{ end }}
         

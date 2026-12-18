@@ -46,3 +46,75 @@ pageNumber:
 
 rssDescription:
   other: "{{ .Title }} 的最新文章"
+# --- templates ---
+lastMod:
+  other: "最後修改於"
+
+videoIsNotSupported:
+  other: "你的瀏覽器不支援播放影片"
+
+toggleTheme:
+  other: "切換主題"
+
+humanDeclTitle:
+  other: "人工撰寫聲明"
+
+humanDeclDesc:
+  other: "作者聲明：本文由人工撰寫，核心數據與論述均非 AI 生成（僅使用 AI 潤飾文字）。"
+
+author:
+  other: "作者"
+
+Authors:
+  other: "作者"
+
+toAllAuthors:
+  other: "所有作者"
+
+tableOfContents:
+  other: "目錄"
+
+notFoundTitle:
+  other: "找不到頁面"
+
+notFoundDesc:
+  other: "抱歉，你要找的頁面不存在或已被移動。"
+
+notFoundGoHome:
+  other: "返回首頁"
+
+notFoundBrowse:
+  other: "瀏覽{{ .Section }}"
+
+privatePageTitle:
+  other: "私密頁面"
+
+privatePageDesc:
+  other: "此頁面為私密內容。"
+
+keyTakeaway:
+  other: "重點"
+
+ideaTags:
+  other: "標籤"
+
+ideaStillRaw:
+  other: "尚未成形"
+
+showFullResponse:
+  other: "展開完整回答"
+
+viewStatistics:
+  other: "查看網站統計"
+
+postCount:
+  other: "共 {{ .Count }} 篇文章"
+
+noPosts:
+  other: "尚無文章"
+
+pagination:
+  other: "分頁"
+
+pageXOfY:
+  other: "第 {{ .Current }} / {{ .Total }} 頁"

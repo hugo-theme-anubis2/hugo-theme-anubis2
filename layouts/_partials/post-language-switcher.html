@@ -2,7 +2,10 @@
     {{ $pageLang := .Page.Lang}}
     <span>
         <ul class="post-translations">
-            {{ range (sort .AllTranslations ".Lang" "asc" ) }}
+            {{/* hugo.Sites order (language weight, then code), same as the footer switcher */}}
+            {{ $byLang := dict }}
+            {{ range .AllTranslations }}{{ $byLang = merge $byLang (dict .Lang .) }}{{ end }}
+            {{ range hugo.Sites }}{{ with index $byLang .Language.Lang }}
                 {{ if eq .Lang $pageLang }}
                     <li>
                         {{ upper .Lang }}
@@ -12,7 +15,7 @@
                         <a href="{{ .RelPermalink }}">{{ upper .Lang }}</a>
                     </li>
                 {{ end }}
-            {{ end }}
+            {{ end }}{{ end }}
         </ul>
     </span>
 {{ end }}
