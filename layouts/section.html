@@ -1,9 +1,10 @@
 {{ define "main" }}
     <div class="articles h-feed">
         {{ $pages := where .Pages "Params.private" "!=" true}}
-        {{- /* The section's own title (from _index front matter) wins; an i18n
-               entry keyed by the section name is only a fallback. */}}
-        <h1 class="post-title">{{ .Title | default (i18n (.Section | humanize)) | default (.Section | humanize) | markdownify }}</h1>
+        {{- /* As before, the section title doubles as an i18n key (so "Posts"
+               shows as "文章" / "Posty"); a title without a translation is now
+               shown as written instead of leaving the heading empty. */}}
+        <h1 class="post-title">{{ i18n .Title | default .Title | markdownify }}</h1>
         <div class="list-meta list-meta--spaced">
             <p>{{ with len $pages }}{{ i18n "postCount" . }}{{ else }}{{ i18n "noPosts" }}{{ end }}</p>
         </div>
