@@ -19,6 +19,8 @@ tags = [
     "multilingual"
 ]
 features = ["blog"]
+# Lowest Hugo version the theme builds with (Language.Locale needs 0.158.0).
+min_version = "0.158.0"
 
 [author]
     name = "Junyi"
