@@ -1,1 +1,6 @@
-{{ partial (print "tabler-icons/" (.Get 0) ".svg" ) . }}
+{{- /* Inline Tabler icon sized to the surrounding text (1em) and sitting on the
+       text baseline (.icon-shortcode in assets/css/templates.css). Decorative. */ -}}
+{{- $svg := partial (print "tabler-icons/" (.Get 0) ".svg") . -}}
+{{- $svg = replaceRE `^(\s*<svg[^>]*?)\s+width="[^"]*"\s+height="[^"]*"` `$1 width="1em" height="1em"` (string $svg) 1 -}}
+<span class="icon-shortcode" aria-hidden="true">{{ $svg | safeHTML }}</span>
+{{- /* Trim EOF */ -}}

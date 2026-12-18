@@ -1,0 +1,63 @@
+/* Styles for classes introduced by the layout templates (replacing inline
+   style attributes and new markup). */
+
+/* section / taxonomy / term pages: "N posts" line and "to all tags" link */
+.list-meta {
+    font-size: 0.75rem;
+    color: var(--post-info-color);
+}
+
+.list-meta--spaced {
+    margin-bottom: 1rem;
+}
+
+.list-meta p {
+    margin-top: 0;
+}
+
+/* 404 page */
+.not-found__links {
+    padding-inline-start: 20px;
+    line-height: 2rem;
+}
+
+/* pagination: "Page X of Y" between prev / next */
+.pagination-status {
+    align-self: center;
+    color: var(--post-info-color);
+    font-size: 12px;
+}
+
+/* human-written declaration: badge is the <summary>, statement below it */
+.human-decl-wrap {
+    flex: 0 1 auto;
+    max-width: 100%;
+}
+
+.human-decl-wrap > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.human-decl-wrap > summary::-webkit-details-marker {
+    display: none;
+}
+
+.human-decl-wrap[open] {
+    flex-basis: 100%;
+}
+
+.human-decl__desc {
+    margin: 0.4rem 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--post-info-color);
+}
+
+/* {{< icon >}} shortcode: 1em icon sitting on the text baseline */
+.icon-shortcode svg {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+}

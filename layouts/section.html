@@ -1,9 +1,11 @@
 {{ define "main" }}
     <div class="articles h-feed">
         {{ $pages := where .Pages "Params.private" "!=" true}}
-        <h1 class="post-title">{{ i18n .Title | markdownify }}</h1>
-        <div style="font-size: 0.75rem; color: var(--post-info-color); margin-bottom: 1rem;">
-            <p style="margin-top: 0px;">{{ len $pages }} {{ i18n (.Title | humanize) | markdownify }}</p>
+        {{- /* The section's own title (from _index front matter) wins; an i18n
+               entry keyed by the section name is only a fallback. */}}
+        <h1 class="post-title">{{ .Title | default (i18n (.Section | humanize)) | default (.Section | humanize) | markdownify }}</h1>
+        <div class="list-meta list-meta--spaced">
+            <p>{{ with len $pages }}{{ i18n "postCount" . }}{{ else }}{{ i18n "noPosts" }}{{ end }}</p>
         </div>
         {{ $showFullContent := in site.Params.sectionsWithFullContentOnListPage .Section }}
 
