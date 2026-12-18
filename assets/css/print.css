@@ -1,0 +1,136 @@
+/* Print styles: content only, black on white. Safe to bundle (all rules are
+   inside @media print). */
+@media print {
+    html,
+    html[data-theme="light"],
+    html[data-theme="dark"] {
+        --font-color: #000;
+        --title-color: #000;
+        --bg-color: #fff;
+        --link-color: #000;
+        --card-color: #fff;
+        --card-border-color: #999;
+        --post-info-color: #333;
+        --bq-color: #999;
+        --hr-color: #999;
+        --pre-border-color: #999;
+        --table-border-color: #999;
+        --thead-bg-color: #eee;
+    }
+
+    html {
+        overflow: visible;
+    }
+
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #000;
+        background: #fff;
+        /* undo the anti-FOUC hiding in case it is still set */
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .container {
+        max-width: none;
+        width: auto;
+        margin: 0;
+    }
+
+    /* Chrome around the content */
+    a.skip-main,
+    .common-header,
+    .common-footer,
+    #theme-toggle,
+    .social-icons,
+    .language-select,
+    .post-translations,
+    .pagination,
+    .post-navigation,
+    .read-next-title,
+    .read-next-posts,
+    .toc,
+    .highlight-copy-btn,
+    .highlight-copy-status,
+    .giscus,
+    .giscus-frame,
+    .utterances,
+    #disqus_thread,
+    iframe,
+    video {
+        display: none !important;
+    }
+
+    /* Links: readable, with the target URL for external links */
+    a,
+    a:visited {
+        color: #000;
+        text-decoration: underline;
+        border-bottom: none;
+    }
+
+    /* Print the target URL of external links (replaces the on-screen
+       link icon from links.css). */
+    article.post .content a[href^="http"]:not(:has(img, picture, svg)):not(pre a)::after {
+        content: " (" attr(href) ")" !important;
+        display: inline !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        opacity: 1 !important;
+        background: none !important;
+        -webkit-mask: none !important;
+        mask: none !important;
+        font-size: 0.85em;
+        word-break: break-all;
+    }
+
+    /* Code: black on white (overrides chroma inline colors) and wrap long
+       lines instead of clipping them */
+    .highlight.has-copy-btn {
+        padding-top: 0;
+        background: #fff !important;
+    }
+
+    pre,
+    div.highlight,
+    div.highlight pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        overflow: visible !important;
+        color: #000 !important;
+        background: #fff !important;
+    }
+
+    pre *,
+    code {
+        color: #000 !important;
+        background: transparent !important;
+    }
+
+    pre {
+        border: 1px solid #999;
+    }
+
+    pre,
+    blockquote,
+    table,
+    figure,
+    img {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        page-break-after: avoid;
+        break-after: avoid;
+    }
+
+    img {
+        max-width: 100% !important;
+    }
+}
