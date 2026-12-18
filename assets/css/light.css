@@ -34,6 +34,18 @@
 
     --svg-color: #333;
     --svg-state-color: #a31d1d;
+    /* shortcode hint boxes (text contrast >= 4.5 on --bg-color) */
+    --hint-note-color: hsl(212, 92%, 45%);
+    --hint-tip-color: hsl(137.23deg 66.01% 30%);
+    --hint-warning-color: hsl(40.13deg 100% 30.2%);
+    --hint-caution-color: hsl(0, 78%, 45%);
+    --hint-important-color: hsl(280, 100%, 50%);
+
+    --badge-border-color: #d6d6d6;
+
+    /* backdrop behind transparent SVG illustrations (only needed in dark mode) */
+    --img-plate-bg: transparent;
+    --img-plate-padding: 0;
   }
 }
 html[data-theme="light"] {
@@ -71,4 +83,16 @@ html[data-theme="light"] {
 
   --svg-color: #333;
   --svg-state-color: #a31d1d;
+  /* shortcode hint boxes (text contrast >= 4.5 on --bg-color) */
+  --hint-note-color: hsl(212, 92%, 45%);
+  --hint-tip-color: hsl(137.23deg 66.01% 30%);
+  --hint-warning-color: hsl(40.13deg 100% 30.2%);
+  --hint-caution-color: hsl(0, 78%, 45%);
+  --hint-important-color: hsl(280, 100%, 50%);
+
+  --badge-border-color: #d6d6d6;
+
+  /* backdrop behind transparent SVG illustrations (only needed in dark mode) */
+  --img-plate-bg: transparent;
+  --img-plate-padding: 0;
 }

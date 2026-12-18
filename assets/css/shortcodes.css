@@ -24,52 +24,52 @@
 
 /* Note */
 .hint-note {
-    border-left-color: hsl(212, 92%, 45%);
+    border-left-color: var(--hint-note-color);
 }
 
 .hint-note::before {
     content: "Note";
-    color: hsl(212, 92%, 45%);
+    color: var(--hint-note-color);
 }
 
 /* Tip */
 .hint-tip {
-    border-left-color: hsl(137.23deg 66.01% 30%);
+    border-left-color: var(--hint-tip-color);
 }
 
 .hint-tip::before {
     content: "Tip";
-    color: hsl(137.23deg 66.01% 30%);
+    color: var(--hint-tip-color);
 }
 
 /* Warning */
 .hint-warning {
-    border-left-color: hsl(40.13deg 100% 30.2%);
+    border-left-color: var(--hint-warning-color);
 }
 
 .hint-warning::before {
     content: "Warning";
-    color: hsl(40.13deg 100% 30.2%);
+    color: var(--hint-warning-color);
 }
 
 /* Caution */
 .hint-caution {
-    border-left-color: hsl(0, 100%, 50%);
+    border-left-color: var(--hint-caution-color);
 }
 
 .hint-caution::before {
     content: "Caution";
-    color: hsl(0, 100%, 50%);
+    color: var(--hint-caution-color);
 }
 
 /* Important */
 .hint-important {
-    border-left-color: hsl(280, 100%, 50%);
+    border-left-color: var(--hint-important-color);
 }
 
 .hint-important::before {
     content: "Important";
-    color: hsl(280, 100%, 50%);
+    color: var(--hint-important-color);
 }
 
 /* Title row: title on the left, declaration badge on the right.
@@ -95,7 +95,7 @@
     width: fit-content;
     margin: 0;
     padding: 0.3rem 0.7rem;
-    border: 1px solid var(--card-border-color);
+    border: 1px solid var(--badge-border-color);
     border-radius: 999px;
     background-color: var(--card-color);
     font-size: 0.75rem;
@@ -106,7 +106,7 @@
 
 .human-decl__seal {
     flex-shrink: 0;
-    color: hsl(137.23deg 66.01% 35%);
+    color: var(--hint-tip-color);
     display: flex;
     align-items: center;
 }

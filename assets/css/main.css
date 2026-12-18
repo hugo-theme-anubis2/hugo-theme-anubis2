@@ -163,21 +163,18 @@ thead {
     background: var(--thead-bg-color);
 }
 
+/* square corners: with border-collapse, a radius only clips the outer cell borders */
 table {
     max-width: 100%;
     display: table;
-    overflow: hidden;
     border-spacing: 0;
     border-collapse: collapse;
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
     font-size: 0.8rem;
     margin-left: auto;
     margin-right: auto;
 }
 
 .highlight table {
-    border-radius: 0px;
     font-size: inherit;
 }
 
@@ -315,11 +312,12 @@ div.highlight code {
     overflow: unset;
 }
 
+/* line-number anchors (markup.highlight.anchorLineNos = true): follow the
+   highlighter's own text colour instead of assuming a dark background */
 div.highlight code a:hover,
 div.highlight code a:focus {
-    color: white;
-    border-bottom: 1px solid white;
-    /*for markup.highlight.anchorLineNos = true*/
+    color: inherit;
+    border-bottom: 1px solid currentColor;
 }
 
 pre code,
@@ -691,7 +689,7 @@ article img {
 }
 
 article figcaption {
-    color: grey;
+    color: var(--post-info-color);
     text-align: center;
     font-size: 0.85em;
     margin-top: -1em;
