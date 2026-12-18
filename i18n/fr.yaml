@@ -39,3 +39,19 @@ skipToContent:
 
 readNext:
   other: "Lire la suite"
+
+# --- interaction ---
+copyCode:
+  other: "Copier le code"
+
+copied:
+  other: "Copié dans le presse-papiers"
+
+copyFailed:
+  other: "Échec de la copie"
+
+switchToDarkTheme:
+  other: "Passer au thème sombre"
+
+switchToLightTheme:
+  other: "Passer au thème clair"

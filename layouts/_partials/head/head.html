@@ -73,6 +73,7 @@
 {{ partial "features/custom-js.html" . }}
 
 {{ if $params.enableCopyCodeButton }}
+    <script type="application/json" id="anubis2-copy-code-i18n">{{ dict "copy" (i18n "copyCode") "copied" (i18n "copied") "failed" (i18n "copyFailed") | jsonify | safeJS }}</script>
     {{ partial "resource.html" (dict "context" . "type" "js" "filename" "js/copy-code.js") }}
 {{ end }}
 

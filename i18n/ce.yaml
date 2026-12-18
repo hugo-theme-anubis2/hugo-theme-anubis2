@@ -54,3 +54,19 @@ toOldPost:
 
 videoIsNotSupported:
   other: "хӀа браузер окх видео цан болх ца бо"
+
+# --- interaction ---
+copyCode:
+  other: "Copy code"
+
+copied:
+  other: "Copied to clipboard"
+
+copyFailed:
+  other: "Copy failed"
+
+switchToDarkTheme:
+  other: "Switch to dark theme"
+
+switchToLightTheme:
+  other: "Switch to light theme"

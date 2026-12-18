@@ -3,8 +3,9 @@
 {{ if or (eq $params.enableColorThemeSwitcher true) (eq $params.colorTheme "auto") }}
     {{ if $params.enableColorThemeSwitcher }}
         <li>
-            <button id="theme-toggle" type="button" aria-label="{{ i18n "toggleTheme" | default "Toggle color theme" }}">
-            {{ partial "features/font-awesome.html" (dict "iconName" "theme-light" "custom" false) }}
+            <button id="theme-toggle" type="button" aria-label="{{ i18n "toggleTheme" | default "Toggle color theme" }}" title="{{ i18n "toggleTheme" | default "Toggle color theme" }}" data-label-dark="{{ i18n "switchToDarkTheme" | default "Switch to dark theme" }}" data-label-light="{{ i18n "switchToLightTheme" | default "Switch to light theme" }}">
+            <span class="theme-icon theme-icon-light">{{ partial "features/font-awesome.html" (dict "iconName" "theme-light" "custom" false) }}</span>
+            <span class="theme-icon theme-icon-dark">{{ partial "features/font-awesome.html" (dict "iconName" "theme-dark" "custom" false) }}</span>
             </button>
         </li>
     {{ end }}

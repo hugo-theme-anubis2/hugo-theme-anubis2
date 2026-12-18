@@ -54,3 +54,19 @@ humanDeclTitle:
 
 humanDeclDesc:
   other: "作者声明：本文由人工编写，核心数据与论述均非 AI 生成（仅使用 AI 润色文字）。"
+
+# --- interaction ---
+copyCode:
+  other: "复制代码"
+
+copied:
+  other: "已复制到剪贴板"
+
+copyFailed:
+  other: "复制失败"
+
+switchToDarkTheme:
+  other: "切换到深色主题"
+
+switchToLightTheme:
+  other: "切换到浅色主题"

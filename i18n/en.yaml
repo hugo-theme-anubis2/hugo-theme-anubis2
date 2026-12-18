@@ -66,3 +66,19 @@ humanDeclTitle:
 
 humanDeclDesc:
   other: "The author declares this article is human-written; its core data and statements are not AI-generated (AI was used only to polish wording)."
+
+# --- interaction ---
+copyCode:
+  other: "Copy code"
+
+copied:
+  other: "Copied to clipboard"
+
+copyFailed:
+  other: "Copy failed"
+
+switchToDarkTheme:
+  other: "Switch to dark theme"
+
+switchToLightTheme:
+  other: "Switch to light theme"
