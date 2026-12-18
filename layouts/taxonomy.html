@@ -7,12 +7,14 @@
         <p>{{ len $pages }} {{ i18n (.Data.Plural | humanize) | default .Title | default (.Data.Plural | humanize) | markdownify }}</p>
     </div>
     
+    <ul class="term-list">
     {{ range .Data.Terms }}
         {{ $nonPrivatePages := where .Pages "Params.private" "!=" true }}
         {{ $postsNum := len $nonPrivatePages }}
         {{ if gt $postsNum 0 }}
-            <p><a href="{{ .Page.RelPermalink }}">{{ .Page.Title | markdownify }}</a> ({{ $postsNum }})</p>
+            <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title | markdownify }}</a> <span class="term-list__count">({{ $postsNum }})</span></li>
         {{ end}}
     {{ end }}
+    </ul>
 
 {{ end }}

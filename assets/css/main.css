@@ -428,8 +428,21 @@ header nav a:is(.active, [aria-current="page"]) {
     text-underline-offset: 0.35em;
 }
 
-header nav a:is(.active, [aria-current="page"]):is(:hover, :focus) {
-    border-bottom-color: transparent;
+/* Hover marks the word itself, not the link box: on narrow screens the box is
+   a padded 44px flex cell, so a border-bottom would span the cell's edge. */
+header nav a,
+header nav a:is(:hover, :focus, :active) {
+    border-bottom: 0;
+}
+
+header nav a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+}
+
+header nav a:is(.active, [aria-current="page"]):is(:hover, :focus-visible) {
+    text-decoration-thickness: 2px;
 }
 
 .footer-menu a:is(.active, [aria-current="page"]) {
