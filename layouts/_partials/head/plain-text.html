@@ -1,0 +1,11 @@
+{{- /* Returns a plain-text version of a title-like string for use in <title>,
+       meta tags, JSON-LD and feeds: Markdown is rendered, ruby annotations are
+       kept in parentheses, tags are stripped and entities decoded (the calling
+       template escapes the result exactly once). */ -}}
+{{- $s := "" -}}
+{{- with . -}}
+  {{- $h := . | string | markdownify | string -}}
+  {{- $h = $h | replaceRE `(?s)<rp\b[^>]*>.*?</rp>` "" | replaceRE `<rt\b[^>]*>` " (" | replaceRE `</rt>` ")" -}}
+  {{- $s = $h | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- end -}}
+{{- return $s -}}

@@ -1,0 +1,28 @@
+{{- /* Returns the page description as plain text (no HTML, no heading-anchor
+       "#" marks or footnote numbers, collapsed whitespace) for meta / Open
+       Graph / JSON-LD descriptions. An automatic summary is shortened to at
+       most 160 characters; an explicit `description` is kept whole. */ -}}
+{{- $raw := "" -}}
+{{- $fromSummary := false -}}
+{{- if .Description -}}
+  {{- $raw = .Description -}}
+{{- else if .IsPage -}}
+  {{- $raw = .Summary | string -}}
+  {{- $fromSummary = true -}}
+{{- else -}}
+  {{- $raw = site.Params.description -}}
+{{- end -}}
+{{- $text := "" -}}
+{{- with $raw -}}
+  {{- $h := . | string -}}
+  {{- /* heading permalink anchors whose text is only "#" marks */ -}}
+  {{- $h = $h | replaceRE `(?s)<a\b[^>]*href="#[^"]*"[^>]*>[\s#]*</a>` "" -}}
+  {{- /* footnote references */ -}}
+  {{- $h = $h | replaceRE `(?s)<sup\b[^>]*>\s*<a\b[^>]*href="#fn[^"]*"[^>]*>.*?</a>\s*</sup>` "" -}}
+  {{- $h = $h | replaceRE `(?s)<rp\b[^>]*>.*?</rp>` "" | replaceRE `<rt\b[^>]*>` " (" | replaceRE `</rt>` ")" -}}
+  {{- $text = $h | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- if and $fromSummary (gt (strings.RuneCount $text) 160) -}}
+    {{- $text = printf "%s…" (substr $text 0 159 | strings.TrimSpace) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $text -}}

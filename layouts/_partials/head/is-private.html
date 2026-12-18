@@ -1,0 +1,14 @@
+{{- /* Returns true when a page must be kept out of search engines and the
+       sitemap: the page itself is private, or it is a list page (section,
+       taxonomy, term) whose regular pages are all private. */ -}}
+{{- $private := false -}}
+{{- if .Params.private -}}
+  {{- $private = true -}}
+{{- else if and (not .IsHome) (not .IsPage) -}}
+  {{- with .RegularPagesRecursive -}}
+    {{- if not (where . "Params.private" "!=" true) -}}
+      {{- $private = true -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $private -}}

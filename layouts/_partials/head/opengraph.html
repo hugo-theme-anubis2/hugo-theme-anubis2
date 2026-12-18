@@ -1,0 +1,45 @@
+{{- /* Open Graph and Twitter card metadata.
+       Usage: partial "head/opengraph.html" (dict "page" . "description" "…" "url" "…") */ -}}
+{{- $page := .page -}}
+{{- $siteTitle := partial "head/plain-text.html" site.Title -}}
+{{- $title := $siteTitle -}}
+{{- if not $page.IsHome -}}
+  {{- with partial "head/plain-text.html" $page.Title -}}{{- $title = . -}}{{- end -}}
+{{- end -}}
+{{- $isArticle := and $page.IsPage (in site.Params.mainSections $page.Section) -}}
+{{- $image := partial "head/page-image.html" (dict "page" $page "siteFallback" true) -}}
+{{- $ogLocale := partial "head/og-locale.html" $page.Language }}
+<meta property="og:site_name" content="{{ $siteTitle }}">
+<meta property="og:title" content="{{ $title }}">
+{{- with .description }}
+<meta property="og:description" content="{{ . }}">
+{{- end }}
+<meta property="og:url" content="{{ .url }}">
+<meta property="og:type" content="{{ cond $isArticle "article" "website" }}">
+{{- with $ogLocale }}
+<meta property="og:locale" content="{{ . }}">
+{{- end }}
+{{- range $page.Translations }}
+{{- with partial "head/og-locale.html" .Language }}
+<meta property="og:locale:alternate" content="{{ . }}">
+{{- end }}
+{{- end }}
+{{- with $image }}
+<meta property="og:image" content="{{ . }}">
+{{- end }}
+{{- if $isArticle }}
+{{- if not $page.Date.IsZero }}
+<meta property="article:published_time" content="{{ $page.Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- if not $page.Lastmod.IsZero }}
+<meta property="article:modified_time" content="{{ $page.Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- end }}
+<meta name="twitter:card" content="{{ cond (ne $image "") "summary_large_image" "summary" }}">
+<meta name="twitter:title" content="{{ $title }}">
+{{- with .description }}
+<meta name="twitter:description" content="{{ . }}">
+{{- end }}
+{{- with $image }}
+<meta name="twitter:image" content="{{ . }}">
+{{- end }}

@@ -39,3 +39,10 @@ skipToContent:
 
 readNext:
   other: "閱讀下一篇"
+
+# --- head ---
+pageNumber:
+  other: "第 {{ .PageNumber }} 頁"
+
+rssDescription:
+  other: "{{ .Title }} 的最新文章"

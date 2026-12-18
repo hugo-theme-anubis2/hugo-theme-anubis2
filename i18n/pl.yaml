@@ -39,3 +39,10 @@ skipToContent:
 
 readNext:
   other: "Czytaj dalej"
+
+# --- head ---
+pageNumber:
+  other: "Strona {{ .PageNumber }}"
+
+rssDescription:
+  other: "Najnowsze wpisy na {{ .Title }}"

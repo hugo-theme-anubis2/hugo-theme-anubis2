@@ -1,7 +1,13 @@
+{{- $siteTitle := partial "head/plain-text.html" site.Title -}}
+{{- $pageSuffix := "" -}}
+{{- /* Set by pagination.html while rendering the previous pager. */ -}}
+{{- with .Store.Get "anubis2.nextPager" -}}
+  {{- $pageSuffix = printf " - %s" (i18n "pageNumber" (dict "PageNumber" .PageNumber)) -}}
+{{- end -}}
 {{ if .Params.private }}
-    <title>Private Page - {{ site.Title | markdownify }}</title>
+    <title>Private Page - {{ $siteTitle }}</title>
 {{ else if .IsHome }}
-    <title>{{ site.Title | markdownify }}{{ with site.Params.homeTitleSuffix }} - {{ . }}{{ end }}</title>
+    <title>{{ $siteTitle }}{{ with site.Params.homeTitleSuffix }} - {{ . }}{{ end }}{{ $pageSuffix }}</title>
 {{ else }}
-    <title>{{ if .Title }}{{ .Title | markdownify }} - {{ end }}{{ site.Title | markdownify }}</title>
+    <title>{{ with partial "head/plain-text.html" .Title }}{{ . }}{{ $pageSuffix }} - {{ end }}{{ $siteTitle }}</title>
 {{ end }}

@@ -39,3 +39,10 @@ skipToContent:
 
 readNext:
   other: "Baca Selanjutnya"
+
+# --- head ---
+pageNumber:
+  other: "Halaman {{ .PageNumber }}"
+
+rssDescription:
+  other: "Tulisan terbaru di {{ .Title }}"

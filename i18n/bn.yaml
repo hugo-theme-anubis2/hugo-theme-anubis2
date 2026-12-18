@@ -39,3 +39,10 @@ skipToContent:
 
 readNext:
   other: "পরের প্রচ্ছদ"
+
+# --- head ---
+pageNumber:
+  other: "পৃষ্ঠা {{ .PageNumber }}"
+
+rssDescription:
+  other: "{{ .Title }}-এর সাম্প্রতিক পোস্ট"

@@ -54,3 +54,10 @@ humanDeclTitle:
 
 humanDeclDesc:
   other: "作者声明：本文由人工编写，核心数据与论述均非 AI 生成（仅使用 AI 润色文字）。"
+
+# --- head ---
+pageNumber:
+  other: "第 {{ .PageNumber }} 页"
+
+rssDescription:
+  other: "{{ .Title }} 的最新文章"

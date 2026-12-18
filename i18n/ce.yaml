@@ -54,3 +54,10 @@ toOldPost:
 
 videoIsNotSupported:
   other: "хӀа браузер окх видео цан болх ца бо"
+
+# --- head ---
+pageNumber:
+  other: "Page {{ .PageNumber }}"
+
+rssDescription:
+  other: "Recent posts on {{ .Title }}"

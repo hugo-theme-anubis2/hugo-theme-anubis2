@@ -1,0 +1,42 @@
+{{- /* Returns the absolute URL of the image that represents a page, or "".
+       Order: front matter `images` (first entry), then `cover`; each value is
+       resolved as a page resource first, then as a URL (absolute URLs as-is,
+       "/x.png" relative to the site, "x.png" relative to the page). With
+       "siteFallback" true, falls back to site.Params.images.
+       Usage: partial "head/page-image.html" (dict "page" . "siteFallback" true) */ -}}
+{{- $page := .page -}}
+{{- $candidates := slice -}}
+{{- with $page.Params.images -}}
+  {{- if reflect.IsSlice . -}}{{- with index . 0 -}}{{- $candidates = $candidates | append . -}}{{- end -}}
+  {{- else -}}{{- $candidates = $candidates | append . -}}{{- end -}}
+{{- end -}}
+{{- with $page.Params.cover -}}{{- $candidates = $candidates | append . -}}{{- end -}}
+{{- $url := "" -}}
+{{- range $candidates -}}
+  {{- if not $url -}}
+    {{- $p := printf "%v" . -}}
+    {{- with $page.Resources.GetMatch $p -}}
+      {{- $url = .Permalink -}}
+    {{- else -}}
+      {{- if or (strings.Contains $p "://") (hasPrefix $p "//") -}}
+        {{- $url = $p -}}
+      {{- else if hasPrefix $p "/" -}}
+        {{- $url = $p | absURL -}}
+      {{- else if $p -}}
+        {{- $url = urls.JoinPath $page.Permalink $p -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (not $url) .siteFallback -}}
+  {{- with site.Params.images -}}
+    {{- $p := "" -}}
+    {{- if reflect.IsSlice . -}}{{- with index . 0 -}}{{- $p = printf "%v" . -}}{{- end -}}{{- else -}}{{- $p = printf "%v" . -}}{{- end -}}
+    {{- if or (strings.Contains $p "://") (hasPrefix $p "//") -}}
+      {{- $url = $p -}}
+    {{- else if $p -}}
+      {{- $url = $p | absURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

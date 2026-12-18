@@ -2,33 +2,57 @@
 <meta charset="utf-8">
 <meta name="HandheldFriendly" content="True">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="referrer" content="no-referrer-when-downgrade">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-name" content="Anubis2">
 <meta name="theme-version" content="1.9.0">
 
 {{ partial "title.html" . }}
-{{ if .Params.private }}
+{{- $isPrivate := .Params.private }}
+{{- $is404 := eq .Kind "404" }}
+{{- /* Private pages, the 404 page and list pages that only contain private
+       pages (e.g. a tag used only by private posts) must not be indexed. */}}
+{{- if or $isPrivate $is404 (partial "head/is-private.html" .) }}
   <meta name="robots" content="noindex" />
-{{ else }}
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{if .IsPage}}{{ .Summary }}{{ else }}{{ with site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end -}}">
-  <meta name="author" content="{{ with .Params.author }}{{ . }}{{ else }}{{ with site.Params.author }}{{ . }}{{ end }}{{ end -}}">
-  <meta name="copyright" content="{{ with site.Params.copyright }}{{ . }}{{ else }}{{ with site.Params.author }}{{ . }}{{ end }}{{ end -}}">
+{{- end }}
+{{- if not (or $isPrivate $is404) }}
+  {{- $description := partial "head/description.html" . }}
+  {{- $authorName := partial "head/author-name.html" (.Params.author | default site.Params.author) }}
+  {{- $copyright := site.Params.copyright }}
+  {{- if not $copyright }}
+    {{- with partial "head/author-name.html" site.Params.author }}{{ $copyright = printf "© %s, %d" . now.Year }}{{ end }}
+  {{- end }}
+  {{- /* Page 2+ of a paginated list: pagination.html stores the next pager
+         while rendering the previous one (head runs before .Paginate). */}}
+  {{- $pager := .Store.Get "anubis2.nextPager" }}
+  {{- $canonical := .Permalink }}
+  {{- with $pager }}{{ $canonical = .URL | absURL }}{{ end }}
+  {{- with $description }}
+  <meta name="description" content="{{ . }}">
+  {{- end }}
+  {{- with $authorName }}
+  <meta name="author" content="{{ . }}">
+  {{- end }}
+  {{- with $copyright }}
+  <meta name="copyright" content="{{ . }}">
+  {{- end }}
   <meta name="generator" content="Hugo {{ hugo.Version }}">
-  <link rel="canonical" href="{{ .Permalink }}">
-  {{/* hreflang alternates: emit one per language version, plus x-default → English.
-       .AllTranslations includes the current page, so it self-references too. */}}
-  {{ if .IsTranslated }}
-    {{ range .AllTranslations }}
-      <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
-    {{ end }}
-    {{ range .AllTranslations }}{{ if eq .Language.Lang "en" }}
-      <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
-    {{ end }}{{ end }}
-  {{ end }}
-  {{ with .Keywords }}
-      <meta name="keywords" content="{{ range $i, $e := . }}{{ if $i }},{{ end }}{{ $e }}{{ end }}">
-  {{ end }}
-{{ end }}
+  <link rel="canonical" href="{{ $canonical }}">
+  {{- /* hreflang alternates: one per language version (self included), plus
+         x-default pointing at the defaultContentLanguage version. Page 2+ of a
+         list has no translated counterpart, so it gets none. */}}
+  {{- if and .IsTranslated (not $pager) }}
+    {{- range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Locale | default .Language.Lang }}" href="{{ .Permalink }}" />
+    {{- end }}
+    {{- range .AllTranslations }}{{ if .Language.IsDefault }}
+  <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+    {{- end }}{{ end }}
+  {{- end }}
+  {{- with .Keywords }}
+  <meta name="keywords" content="{{ range $i, $e := . }}{{ if $i }},{{ end }}{{ $e }}{{ end }}">
+  {{- end }}
+  {{- partial "head/opengraph.html" (dict "page" . "description" $description "url" $canonical) }}
+{{- end }}
 
 {{ with .OutputFormats.Get "rss" -}}
     {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .RelPermalink site.Title | safeHTML }}
