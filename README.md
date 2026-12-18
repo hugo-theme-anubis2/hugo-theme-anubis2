@@ -8,7 +8,7 @@ A minimal Hugo theme for personal blogs and technical writing, with readable cod
 
 | Light | Dark |
 | --- | --- |
-| ![Article in light mode](images/light.png) | ![Article with code in dark mode](images/dark.png) |
+| ![Home page in light mode](images/home-light.png) | ![Home page in dark mode](images/home-dark.png) |
 
 ## Features
 
@@ -20,9 +20,19 @@ A minimal Hugo theme for personal blogs and technical writing, with readable cod
 - Figure captions, smaller muted footnotes, and subtle icons on article text links.
 - Open Graph, Twitter card, and JSON-LD metadata, plus a print stylesheet.
 
-The current release is **v1.10.0**, with accessibility, dark-mode, and metadata fixes and MathJax/Mermaid loaded once per page. See the [release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.10.0) for changes and upgrade guidance.
+The current release is **v1.10.2**. See the [release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.10.2) for changes and upgrade guidance.
 
-<img src="images/mobile-light.jpg" width="320" alt="Anubis2 example article at a 390-pixel phone viewport, with single-row navigation, a responsive title, and wrapped metadata">
+## Screenshots
+
+| Code | Math | Diagrams |
+| --- | --- | --- |
+| ![Code block with line numbers and highlighted lines in dark mode](images/code-dark.png) | ![MathJax inline and block formulas in light mode](images/math-light.png) | ![Mermaid diagrams in dark mode](images/diagram-dark.png) |
+
+<p>
+  <img src="images/mobile-home-light.png" width="260" alt="Home page on a 390-pixel phone viewport in light mode">
+  &nbsp;
+  <img src="images/mobile-article-dark.png" width="260" alt="Article with Mermaid diagrams on a 390-pixel phone viewport in dark mode">
+</p>
 
 ## Quick start
 
