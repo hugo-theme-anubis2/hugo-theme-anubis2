@@ -11,7 +11,7 @@
         --link-state-color: #ff5858;
         --link-state-border-color: rgba(238, 54, 54, 0.5);
 
-        --thead-bg-color: #343a40;
+        --thead-bg-color: #2a2d31;
         --table-border-color: #4b4f56;
 
         --nav-bg-color: #2e2e33;
@@ -61,7 +61,7 @@ html[data-theme='dark'] {
     --link-state-color: #ff5858;
     --link-state-border-color: rgba(238, 54, 54, 0.5);
 
-    --thead-bg-color: #343a40;
+    --thead-bg-color: #2a2d31;
     --table-border-color: #4b4f56;
 
     --nav-bg-color: #2e2e33;

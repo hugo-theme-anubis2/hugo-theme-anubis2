@@ -11,7 +11,7 @@
     --link-state-color: rgb(163, 29, 29);
     --link-state-border-color: rgba(163, 29, 29, 0.5);
 
-    --thead-bg-color: lightgrey;
+    --thead-bg-color: #e8eaed;
     --table-border-color: lightgrey;
 
     --nav-bg-color: #fafafa;
@@ -60,7 +60,7 @@ html[data-theme="light"] {
   --link-state-color: rgb(163, 29, 29);
   --link-state-border-color: rgba(163, 29, 29, 0.5);
 
-  --thead-bg-color: lightgrey;
+  --thead-bg-color: #e8eaed;
   --table-border-color: lightgrey;
 
   --nav-bg-color: #fafafa;
