@@ -13,7 +13,7 @@
     <nav class="noselect">
         {{ $currentPage := . }}
         {{ range site.Menus.main }}
-        <a class="{{if or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) }} active{{end}}" href="{{ .URL | absLangURL }}" title="{{ .Title }}">{{ .Name }}</a>
+        {{ partial "menu-item.html" (dict "page" $currentPage "menu" "main" "entry" .) }}
         {{ end }}
     </nav>
 {{ else }}

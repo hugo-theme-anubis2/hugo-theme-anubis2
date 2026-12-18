@@ -5,11 +5,17 @@
         {{ $translations = site.Home.AllTranslations }}
     {{ end }}
 
-    {{ range $translations }}
+    {{/* Same order on every page: by language weight, then language code
+         (hugo.Sites order), independent of which translation is current. */}}
+    {{ $byLang := dict }}
+    {{ range $translations }}{{ $byLang = merge $byLang (dict .Lang .) }}{{ end }}
+    {{ range hugo.Sites }}
+    {{ with index $byLang .Language.Lang }}
         {{ if eq .Lang $pageLang }}
             <li>{{ .Language.Label }}</li>
         {{ else }}
             <li><a href="{{ .RelPermalink }}">{{ .Language.Label }}</a></li>
         {{ end }}
+    {{ end }}
     {{ end }}
 </ul>

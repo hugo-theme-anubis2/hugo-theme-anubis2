@@ -1,0 +1,39 @@
+{{- /*
+  One menu link, shared by the header (main) and footer menus.
+  Context: dict "page" <current page> "menu" <menu name> "entry" <menu entry>
+
+  - pageRef / front-matter entries link to the page's own permalink.
+  - url entries are resolved against the current language and the baseURL
+    sub-path ("/about/" -> https://example.org/blog/pl/about/); absolute
+    external URLs are kept as-is.
+  - The current item gets class="active" and aria-current="page"; an ancestor
+    of the current page (e.g. the archive item on a post) gets class="active".
+*/ -}}
+{{- $page := .page -}}
+{{- $entry := .entry -}}
+{{- $href := "" -}}
+{{- $current := false -}}
+{{- $ancestor := false -}}
+{{- with $entry.Page -}}
+  {{- $href = .Permalink -}}
+  {{- $current = $page.IsMenuCurrent $.menu $entry -}}
+  {{- $ancestor = $page.HasMenuCurrent $.menu $entry -}}
+{{- else -}}
+  {{- /* .URL already carries the baseURL path but not the language prefix, so
+         start from the URL as written in the config. */ -}}
+  {{- $raw := $entry.MenuConfig.URL | default $entry.URL -}}
+  {{- $ru := urls.Parse $raw -}}
+  {{- if or $ru.Scheme $ru.Host -}}
+    {{- $href = $raw -}}
+  {{- else -}}
+    {{- $href = absLangURL (strings.TrimPrefix "/" $raw) -}}
+  {{- end -}}
+  {{- $u := urls.Parse $href -}}
+  {{- if eq $u.Host (urls.Parse site.Home.Permalink).Host -}}
+    {{- $path := $u.Path | default "/" -}}
+    {{- $current = eq $path $page.RelPermalink -}}
+    {{- $ancestor = and (ne $path site.Home.RelPermalink) (hasPrefix $page.RelPermalink $path) -}}
+  {{- end -}}
+{{- end -}}
+<a{{ if or $current $ancestor }} class="active"{{ end }}{{ if $current }} aria-current="page"{{ end }} href="{{ $href }}"{{ with $entry.Title }} title="{{ . }}"{{ end }}>{{ $entry.Name }}</a>
+{{- /* Trim EOF */ -}}
