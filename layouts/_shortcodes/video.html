@@ -1,14 +1,16 @@
+{{- $label := "" -}}
+{{- with .Get "alt" }}{{ $label = . }}{{ else }}{{ with $.Get "caption" }}{{ $label = . | markdownify | plainify }}{{ end }}{{ end -}}
 <video
     class="video-shortcode"
-    preload="{{ .Get "preload" | default "auto" }}"
+    preload="{{ .Get "preload" | default "metadata" }}"
     controls
+    {{- with $label }}
+    aria-label="{{ . }}"
+    {{- end }}
 >
     <source
         src="{{ .Get "src" }}"
         type="{{ .Get "type" }}"
-        {{ if or (.Get "alt") (.Get "caption") }}
-            alt="{{ with .Get "alt" }}{{ . }}{{ else }}{{ .Get "caption" | markdownify | plainify }}{{ end }}"
-        {{ end }}
     >
     {{ i18n "videoIsNotSupported" }}
 </video>
