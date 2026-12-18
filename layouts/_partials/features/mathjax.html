@@ -1,1 +1,25 @@
-<script id="MathJax-script" src="/js/tex-mml-chtml.js" defer></script>
+{{- /* MathJax 4.0.0 (assets/js/tex-mml-chtml.js), published through Hugo Pipes so
+       the URL honours a baseURL sub-path; fingerprinted with SRI in production.
+       Included once per page by features/page-scripts.html.
+       The bundle loads some parts on demand (speech/braille worker, extra TeX
+       packages); they are not shipped with the theme, so `loader.paths.mathjax`
+       points those requests at the same MathJax version on jsDelivr (the fonts
+       already come from there). Keep the version in sync with the bundle. */ -}}
+{{- with resources.Get "js/tex-mml-chtml.js" -}}
+{{- $js := . -}}
+{{- if hugo.IsProduction -}}{{- $js = $js | fingerprint "sha384" -}}{{- end }}
+<script>
+  window.MathJax = {
+    loader: {
+      paths: { mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4.0.0' }
+    },
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true
+    }
+  };
+</script>
+<script id="MathJax-script" src="{{ $js.RelPermalink }}"{{ with $js.Data.Integrity }} integrity="{{ . }}"{{ end }} defer></script>
+{{- end -}}

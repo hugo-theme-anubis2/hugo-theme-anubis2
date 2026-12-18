@@ -1,0 +1,19 @@
+{{- /* Single entry point for per-page feature scripts (MathJax, Mermaid).
+       Rendered from baseof.html after <main>, so it sees what the page content
+       needs: Mermaid code blocks set .Store "hasMermaid" from the render hook,
+       and list pages collect "anubis2.list*" flags from post-summary.html. Each
+       library is therefore emitted at most once per page. */ -}}
+{{- $params := partial "params-helper.html" . -}}
+{{- $listMath := .Store.Get "anubis2.listHasMath" -}}
+{{- $listMermaid := .Store.Get "anubis2.listHasMermaid" -}}
+{{- /* the list flags are per render (each pager renders its own summaries) */ -}}
+{{- .Store.Delete "anubis2.listHasMath" -}}
+{{- .Store.Delete "anubis2.listHasMermaid" -}}
+{{- if not .Params.private -}}
+  {{- if or (.Store.Get "hasMermaid") $listMermaid -}}
+    {{ partial "features/mermaid.html" . }}
+  {{- end -}}
+  {{- if or $params.enableMathGlobally .Params.math $listMath -}}
+    {{ partial "features/mathjax.html" . }}
+  {{- end -}}
+{{- end -}}

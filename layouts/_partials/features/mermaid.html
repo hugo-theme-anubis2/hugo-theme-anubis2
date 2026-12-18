@@ -1,19 +1,25 @@
 {{ partial "resource.html" (dict "context" . "type" "js" "filename" "js/load-mermaid.js") }}
 {{ $params := partial "params-helper.html" . }}
 
+{{/* Mermaid is pinned to an exact version so a new upstream release cannot
+     change or break diagrams unannounced. Included once per page by
+     features/page-scripts.html. */}}
 <script type="module">
     function detectCurrentScheme3() {
         const defaultTheme = "{{ $params.colorTheme }}";
-        if (localStorage !== null && localStorage.getItem("user-color-scheme")) {
-            return localStorage.getItem("user-color-scheme");
-        }
+        try {
+            const stored = localStorage.getItem("user-color-scheme");
+            if (stored) {
+                return stored;
+            }
+        } catch (e) {}
         if (defaultTheme === "dark" || defaultTheme === "light") {
             return defaultTheme;
         }
         return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
 
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs';
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.esm.min.mjs';
     window.mermaid = mermaid;
     window.initMermaid()
     document.body.dispatchEvent(new CustomEvent(detectCurrentScheme3() + "-theme-set"));
