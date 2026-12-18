@@ -416,6 +416,24 @@ header nav:not(:empty) {
 header nav a {
     display: inline-block;
     margin: 0;
+    color: var(--nav-link-color);
+}
+
+/* current section: emitted by the menu template as .active and aria-current */
+header nav a:is(.active, [aria-current="page"]) {
+    color: var(--title-color);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+}
+
+header nav a:is(.active, [aria-current="page"]):is(:hover, :focus) {
+    border-bottom-color: transparent;
+}
+
+.footer-menu a:is(.active, [aria-current="page"]) {
+    font-weight: 600;
 }
 
 /* Social icons */
@@ -840,9 +858,15 @@ article video {
     gap: 4px;
 }
 
+/* 44x44 target around the 16px icon; the negative block margin keeps the
+   footer row as tall as the text */
 .footer-stat-link {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin-block: -14px;
     border-bottom: none;
     cursor: pointer;
     color: var(--pagination-link-color);
