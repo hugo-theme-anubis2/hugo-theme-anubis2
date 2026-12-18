@@ -83,26 +83,27 @@
 </script>
 {{end}}
 
-{{ partial "resource.html" (dict "context" . "type" "css" "filename" "css/main.css") }}
-{{ partial "resource.html" (dict "context" . "type" "css" "filename" "css/light.css") }}
-{{ partial "resource.html" (dict "context" . "type" "css" "filename" "css/dark.css") }}
-{{ partial "resource.html" (dict "context" . "type" "css" "filename" "css/shortcodes.css") }}
-{{ partial "resource.html" (dict "context" . "type" "css" "filename" "css/ideas.css") }}
-{{ partial "resource.html" (dict "context" . "type" "css" "filename" "css/figures.css") }}
-{{ partial "resource.html" (dict "context" . "type" "css" "filename" "css/footnotes.css") }}
-{{ partial "resource.html" (dict "context" . "type" "css" "filename" "css/links.css") }}
-{{ partial "resource.html" (dict "context" . "type" "css" "filename" "css/typography.css") }}
+{{- /* All theme styles as one render-blocking request (order matters). ideas.css
+       is small and shares the bundle so every page hits the same cached file. */}}
+{{- $styles := slice }}
+{{- range slice "main" "light" "dark" "shortcodes" "ideas" "figures" "footnotes" "links" "typography" }}
+  {{- with resources.Get (printf "css/%s.css" .) }}{{ $styles = $styles | append . }}{{ end }}
+{{- end }}
+{{- with $styles }}
+  {{- $css := . | resources.Concat "css/anubis2.css" }}
+  {{- if hugo.IsProduction }}{{ $css = $css | resources.Minify }}{{ end }}
+  {{- $css = $css | resources.Fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- end }}
 
 {{ partial "features/custom-css.html" . }}
-{{ partial "features/custom-js.html" . }}
 
 {{ if $params.enableCopyCodeButton }}
     {{ partial "resource.html" (dict "context" . "type" "js" "filename" "js/copy-code.js") }}
 {{ end }}
 
-{{ range $params.customJS -}}
-  {{ partial "resource.html" (dict "context" $ "type" "js" "filename" . ) }}
-{{- end }}
+{{/* customJS: loaded once, deferred, after the theme scripts. */}}
+{{ partial "features/custom-js.html" . }}
 
 {{ if hugo.IsProduction }}
   {{ if isset $params.services "umami" }}

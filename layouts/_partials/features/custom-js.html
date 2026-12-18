@@ -3,7 +3,7 @@
 {{ range $params.customJS }}
     <!-- Support remote custom js -->
     {{ if or (hasPrefix . "http") (hasPrefix . "https") }}
-      <script src="{{ . }}" crossorigin="anonymous" defer></script>
+      <script src="{{ . }}" defer></script>
       {{ continue }}
     {{ end }}
 
@@ -17,7 +17,7 @@
 
     {{ if $r }}
       {{ with $r | minify | fingerprint }}
-        <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+        <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
       {{ end }}
     {{ end }}
 {{ end }}
