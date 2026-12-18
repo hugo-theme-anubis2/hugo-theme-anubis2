@@ -13,8 +13,8 @@
 }
 
 .idea-list__title {
-  font-size: 1.35em;
-  line-height: 1.5em;
+  font-size: var(--page-title-size);
+  line-height: 1.3;
   font-weight: 600;
   letter-spacing: 0.02em;
   margin: 0 0 0.5rem;
@@ -103,8 +103,8 @@
 }
 
 .idea-card__title {
-  font-size: 1.35em;
-  line-height: 1.5em;
+  font-size: var(--page-title-size);
+  line-height: 1.3;
   font-weight: 600;
   margin: 0;
 }
