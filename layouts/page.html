@@ -55,17 +55,6 @@
         {{ end }}
 
         {{ partial "feat-comments/comments.html" . }}
-
-        {{/*  When you use ```mermaid``, render-codeblock-mermaid.html is called and
-            `.Store.Set "hasMermaid"` is executed.
-            `.Store.Get "hasMermaid"` will return true and mermaid.js will be loaded.
-        */}}
-        {{ if .Store.Get "hasMermaid" }}
-            {{ partial "features/mermaid.html" . }}
-        {{ end }}
-        
-        {{ if .Params.math }}
-            {{ partial "features/mathjax.html" . }}
-        {{ end }}
+        {{/* MathJax / Mermaid are loaded once per page by features/page-scripts.html (baseof.html). */}}
     {{ end }}
 {{ end }}

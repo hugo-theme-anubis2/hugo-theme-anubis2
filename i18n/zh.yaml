@@ -48,3 +48,10 @@ readNext:
 
 toggleTheme:
   other: "切换主题"
+
+# --- head ---
+pageNumber:
+  other: "第 {{ .PageNumber }} 页"
+
+rssDescription:
+  other: "{{ .Title }} 的最新文章"

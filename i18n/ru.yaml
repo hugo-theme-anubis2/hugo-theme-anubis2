@@ -54,3 +54,10 @@ toOldPost:
 
 videoIsNotSupported:
   other: "Ваш браузер не поддерживает видео"
+
+# --- head ---
+pageNumber:
+  other: "Страница {{ .PageNumber }}"
+
+rssDescription:
+  other: "Последние записи на {{ .Title }}"

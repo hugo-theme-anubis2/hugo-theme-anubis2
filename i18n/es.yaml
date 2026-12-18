@@ -39,3 +39,10 @@ skipToContent:
 
 readNext:
   other: "Leer el siguiente"
+
+# --- head ---
+pageNumber:
+  other: "Página {{ .PageNumber }}"
+
+rssDescription:
+  other: "Entradas recientes en {{ .Title }}"

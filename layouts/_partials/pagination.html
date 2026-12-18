@@ -1,3 +1,6 @@
+{{- /* Remember the next pager for head.html / title.html (canonical URL and
+       page number of page 2+); see head/head.html. */ -}}
+{{- .Store.Set "anubis2.nextPager" .Paginator.Next -}}
 {{ if or ( .Paginator.HasPrev ) ( .Paginator.HasNext ) }}
     {{ $toNewPostsMessage := i18n "toNewPosts" }}
     {{ $toOldPostsMessage := i18n "toOldPosts" }}

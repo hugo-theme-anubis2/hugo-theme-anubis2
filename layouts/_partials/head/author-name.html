@@ -1,0 +1,17 @@
+{{- /* Returns an author's display name from a string, a map with "name", or a
+       list of either. Never returns an e-mail address or a raw map. */ -}}
+{{- $name := "" -}}
+{{- with . -}}
+  {{- if reflect.IsMap . -}}
+    {{- with .name -}}{{- $name = printf "%v" . -}}{{- end -}}
+  {{- else if reflect.IsSlice . -}}
+    {{- $names := slice -}}
+    {{- range . -}}
+      {{- with partial "head/author-name.html" . -}}{{- $names = $names | append . -}}{{- end -}}
+    {{- end -}}
+    {{- $name = delimit $names ", " -}}
+  {{- else -}}
+    {{- $name = printf "%v" . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $name -}}

@@ -43,13 +43,10 @@
             </div>
         {{ end }}
         
-        {{ if .Store.Get "hasMermaid" }}
-            {{ partial "features/mermaid.html" . }}
-        {{ end }}
-        
-        {{ if .Params.math }}
-            {{ partial "features/mathjax.html" . }}
-        {{ end }}
+        {{/* Tell the list page (`page`) what its summaries need; features/page-scripts.html
+             then loads MathJax / Mermaid once for the whole list. */}}
+        {{ if .Store.Get "hasMermaid" }}{{ page.Store.Set "anubis2.listHasMermaid" true }}{{ end }}
+        {{ if .Params.math }}{{ page.Store.Set "anubis2.listHasMath" true }}{{ end }}
 
             {{ partial "post-info.html" . }}
     </article>

@@ -20,8 +20,3 @@
     <nav></nav>
 {{ end }}
 
-<!-- .Params is the current page config. site.Params is global config in hugo.toml -->
-{{ $params := partial "params-helper.html" . }}
-{{ if or $params.enableMathGlobally .Params.math }}
-    {{ partial "features/mathjax.html" . }}
-{{ end }}

@@ -1,0 +1,9 @@
+{{- /* Converts a Hugo language's locale ("zh-cn", "en-us", "en") to the
+       Open Graph form ("zh_CN", "en_US", "en"). */ -}}
+{{- $l := .Locale | default .Lang -}}
+{{- $parts := split (replace $l "_" "-") "-" -}}
+{{- $out := lower (index $parts 0) -}}
+{{- if ge (len $parts) 2 -}}
+  {{- $out = printf "%s_%s" $out (upper (index $parts 1)) -}}
+{{- end -}}
+{{- return $out -}}
