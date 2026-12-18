@@ -399,6 +399,24 @@ header h2 {
     margin: 0;
 }
 
+/* params.anubis2.logo: height is themable with --site-logo-height */
+.site-title.has-logo a {
+    display: block;
+    line-height: 0;
+    color: var(--title-color);
+}
+
+.site-logo,
+.site-logo > svg {
+    display: block;
+    height: var(--site-logo-height, 1.75rem);
+    width: auto;
+}
+
+.site-logo .logo-accent {
+    fill: var(--link-color);
+}
+
 header nav:not(:empty) {
     background: var(--nav-bg-color);
     max-width: 100%;

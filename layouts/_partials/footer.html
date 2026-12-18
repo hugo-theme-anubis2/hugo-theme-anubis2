@@ -45,6 +45,9 @@
         {{ end }}
     </div>
 
+    {{- /* Site hook: layouts/_partials/extend/footer.html */}}
+    {{ partial "extend.html" (dict "name" "footer" "page" .) }}
+
     {{ if not $params.hideFooterAttribution }}
         <div>
             {{ i18n "powered" }} <a target="_blank" rel="noopener noreferrer" href="https://gohugo.io/">Hugo</a>, {{ i18n "theme" }} <a target="_blank" rel="noopener noreferrer" href="https://github.com/hugo-theme-anubis2/hugo-theme-anubis2">Anubis2</a>.<br>

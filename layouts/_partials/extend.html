@@ -1,0 +1,11 @@
+{{- /* Extension hooks: renders the site's own layouts/_partials/extend/<name>.html
+       (or layouts/partials/extend/<name>.html) when it exists, else nothing.
+       The theme ships none of these files, so sites add markup without
+       copying theme templates.
+       Usage: partial "extend.html" (dict "name" "head" "page" .)
+       Hooks: head, footer, post-after, home-before, home-after.
+       The hook partial receives the current page as its context. */ -}}
+{{- $path := printf "extend/%s.html" .name -}}
+{{- if templates.Exists (printf "_partials/%s" $path) -}}
+  {{- partial $path .page -}}
+{{- end -}}

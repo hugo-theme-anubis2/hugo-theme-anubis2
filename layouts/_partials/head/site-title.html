@@ -1,11 +1,27 @@
 {{/* Site title is the page <h1> only on the homepage; on inner pages the
-     page/post title owns the single <h1>, so the site title is a <p>. */}}
+     page/post title owns the single <h1>, so the site title is a <p>.
+     With params.anubis2.logo the link shows the logo instead of the text:
+     an SVG is inlined so fill="currentColor" follows the title colour and
+     fill="var(--link-color)" (or class="logo-accent") follows the link colour,
+     switching with light/dark; other images use <img>. */}}
+{{ $params := partial "params-helper.html" . }}
+{{ $inner := site.Title }}
+{{ with $params.logo }}
+  {{ with resources.Get . }}
+    {{ if eq .MediaType.SubType "svg" }}
+      {{ $svg := .Content | replaceRE `(?s)<\?xml.*?\?>|<!DOCTYPE[^>]*>|<!--.*?-->` "" | strings.TrimSpace }}
+      {{ $inner = printf `<span class="site-logo" role="img" aria-label="%s">%s</span>` (site.Title | htmlEscape) $svg | safeHTML }}
+    {{ else }}
+      {{ $inner = printf `<img class="site-logo" src="%s" alt="%s">` .RelPermalink (site.Title | htmlEscape) | safeHTML }}
+    {{ end }}
+  {{ end }}
+{{ end }}
 {{ if .IsHome }}
-<h1 class="site-title noselect">
-    <a href="{{ site.BaseURL | relLangURL }}">{{ site.Title }}</a>
+<h1 class="site-title noselect{{ with $params.logo }} has-logo{{ end }}">
+    <a href="{{ site.BaseURL | relLangURL }}"{{ with $params.logo }} title="{{ site.Title }}"{{ end }}>{{ $inner }}</a>
 </h1>
 {{ else }}
-<p class="site-title noselect">
-    <a href="{{ site.BaseURL | relLangURL }}">{{ site.Title }}</a>
+<p class="site-title noselect{{ with $params.logo }} has-logo{{ end }}">
+    <a href="{{ site.BaseURL | relLangURL }}"{{ with $params.logo }} title="{{ site.Title }}"{{ end }}>{{ $inner }}</a>
 </p>
 {{ end }}

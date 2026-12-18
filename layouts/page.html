@@ -26,6 +26,10 @@
             </div>
         </article>
 
+        {{- /* Site hook: layouts/_partials/extend/post-after.html, after the
+               post body and before "Read next" and comments. */}}
+        {{ partial "extend.html" (dict "name" "post-after" "page" .) }}
+
         {{ $params := partial "params-helper.html" . }}
         {{ $readNextPosts := $params.readNextPosts }}
         {{ if gt $readNextPosts 0 }}

@@ -52,6 +52,11 @@
   <meta name="keywords" content="{{ range $i, $e := . }}{{ if $i }},{{ end }}{{ $e }}{{ end }}">
   {{- end }}
   {{- partial "head/opengraph.html" (dict "page" . "description" $description "url" $canonical) }}
+  {{- /* Mastodon author attribution for link previews; a page's own
+         fediverseCreator front matter overrides the site-wide value. */}}
+  {{- with .Params.fediverseCreator | default (partial "params-helper.html" .).fediverseCreator }}
+  <meta name="fediverse:creator" content="{{ cond (hasPrefix . "@") . (printf "@%s" .) }}">
+  {{- end }}
 {{- end }}
 
 {{ with .OutputFormats.Get "rss" -}}
@@ -115,3 +120,6 @@
       {{ partial "analytics/google_analytics.html" . }}
   {{ end }}
 {{ end }}
+
+{{- /* Site hook: layouts/_partials/extend/head.html, last thing in <head>. */}}
+{{ partial "extend.html" (dict "name" "head" "page" .) }}

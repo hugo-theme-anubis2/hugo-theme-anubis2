@@ -31,6 +31,9 @@ limit = 40 # how many posts to include in the feed
     enablecolorthemeswitcher = true
     colortheme = "auto"
     openinnewtab = true # open links in new tab
+    # enableheadinganchors = false # hide the "#" before headings
+    # logo = "images/logo.svg" # assets/images/logo.svg replaces the text title; see PARAMS.md
+    # fediversecreator = "@you@mastodon.social" # Mastodon author attribution
 
     tocwordcount = 0 # 0: disable automatic ToC. N: show it at or above N words when headings exist.
     readnextposts = 10 # 0: disable this feature. 1: show 1 related posts. N: show N related posts.

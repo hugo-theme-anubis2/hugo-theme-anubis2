@@ -1,4 +1,9 @@
 {{- /* Self-link anchor sits directly inside <hN> (no block wrapper). It is
        aria-hidden and out of the tab order, so the heading's accessible name is
-       just its text; the "#" is a single glyph for every level. */ -}}
-<h{{ .Level }} id="{{ .Anchor }}"{{ with .Attributes.class }} class="{{ . }}"{{ end }}{{ with .Attributes.style }} style="{{ . | safeCSS }}"{{ end }}><a class="heading-anchor" href="#{{ .Anchor }}" aria-hidden="true" tabindex="-1">#</a> {{ .Text | safeHTML }}</h{{ .Level }}>
+       just its text; the "#" is a single glyph for every level.
+       params.anubis2.enableHeadingAnchors = false drops the "#" (the id stays,
+       so links to #section and the ToC keep working). Read directly rather
+       than via params-helper.html, which is too heavy to run per heading. */ -}}
+{{- $anchors := true -}}
+{{- with site.Params.anubis2 -}}{{- if isset . "enableheadinganchors" -}}{{- $anchors = .enableheadinganchors -}}{{- end -}}{{- end -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ with .Attributes.class }} class="{{ . }}"{{ end }}{{ with .Attributes.style }} style="{{ . | safeCSS }}"{{ end }}>{{ if $anchors }}<a class="heading-anchor" href="#{{ .Anchor }}" aria-hidden="true" tabindex="-1">#</a> {{ end }}{{ .Text | safeHTML }}</h{{ .Level }}>

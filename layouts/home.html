@@ -3,6 +3,10 @@
         {{ .Content }}
     </div>
 
+    {{- /* Site hooks: layouts/_partials/extend/home-before.html and
+           home-after.html, around the post list. */}}
+    {{ partial "extend.html" (dict "name" "home-before" "page" .) }}
+
     <div class="articles h-feed">
         {{ $pages := where (where site.RegularPages "Type" "in" site.Params.mainSections) "Params.private" "!=" true }}
         {{ range (.Paginate $pages).Pages }}
@@ -11,4 +15,6 @@
         
         {{ partial "pagination.html" . }}
     </div>
+
+    {{ partial "extend.html" (dict "name" "home-after" "page" .) }}
 {{ end }}

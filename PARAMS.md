@@ -17,6 +17,9 @@ The defaults below come from [params-helper.html](layouts/_partials/params-helpe
 | `hidefooterattribution` | `false` | Hide the Hugo/theme attribution. |
 | `readnextposts` | `0` | Number of related posts to show; `0` disables the section. |
 | `tocwordcount` | `200` | Show a nonempty table of contents at or above this word count; `0` disables automatic display. |
+| `enableheadinganchors` | `true` | Show the `#` self-link before Markdown headings. With `false` the headings keep their `id`, so the table of contents and `#section` links still work. |
+| `logo` | none | Image path relative to `assets/`, shown instead of the text site title; see [Site logo](#site-logo). |
+| `fediversecreator` | none | Mastodon handle such as `"@you@mastodon.social"` for `<meta name="fediverse:creator">` (author attribution on Mastodon link previews). A missing leading `@` is added. Pages can override it with `fediverseCreator` in front matter. |
 | `openinnewtab` | `true` | Open external Markdown links (a different host) in a new tab; same-site links and anchors stay in the current tab. Does not affect site navigation. |
 | `enablemathglobally` | `false` | Load MathJax globally instead of opting in per page. |
 | `socialicons` | `[]` | Social links using `{ id, url }`; see below. |
@@ -64,6 +67,42 @@ socialicons = [
 
 Known IDs are listed in [data/social.yaml](data/social.yaml). Known providers also accept `{ id, name }`, where `name` is substituted into the provider's URL template; explicit URLs are preferable. Providers without a URL template in data/social.yaml (for example `gitlab`, `medium`, `notion`) and custom IDs must use `{ id, url }`; `{ id, name }` for them stops the build with an explanatory error. Custom IDs use SVG files in your site at `static/tabler-icons/<id>.svg` (not `fa-icons/`); the SVG is inlined, so use `stroke="currentColor"` or `fill="currentColor"` to follow the color mode. The `docs` icon is built into the icon renderer. Check [the icon renderer](layouts/_partials/features/font-awesome.html) when adding an icon.
 
+## Site logo
+
+```toml
+[params.anubis2]
+logo = "images/logo.svg"   # assets/images/logo.svg
+```
+
+An SVG logo is inlined into the page, so it can follow the color mode: use `fill="currentColor"` for parts that should match the site title, and `fill="var(--link-color)"` (or `class="logo-accent"`) for accents in the link color. Both switch with light and dark mode. Other image types (PNG, WebP, …) are shown with `<img>` and keep their own colors. The site title stays the logo's accessible name and link tooltip. The logo is `1.75rem` high; change it in custom CSS with `--site-logo-height`:
+
+```css
+:root { --site-logo-height: 2rem; }
+```
+
+If the file is not found under `assets/`, the build warns and the text title is shown.
+
+## Extension hooks
+
+To add markup without copying a theme template, create any of these files in your site. Each one is rendered with the current page as its context; a missing file renders nothing.
+
+| File in your site | Where it is rendered |
+| --- | --- |
+| `layouts/_partials/extend/head.html` | At the end of `<head>` on every page (meta tags, analytics, styles). |
+| `layouts/_partials/extend/footer.html` | In the footer, after the registration numbers and before the Hugo/theme attribution. |
+| `layouts/_partials/extend/post-after.html` | On posts and pages, after the content and before "Read next" and comments. Not rendered on private pages. |
+| `layouts/_partials/extend/home-before.html` | On the home page, after the `_index.md` content and before the post list. |
+| `layouts/_partials/extend/home-after.html` | On the home page, after the post list and pagination. |
+
+For example, a newsletter box after every post:
+
+```go-html-template
+{{/* layouts/_partials/extend/post-after.html */}}
+{{ if eq .Section "posts" }}
+<aside class="newsletter">Enjoyed “{{ .Title }}”? <a href="/subscribe/">Subscribe</a>.</aside>
+{{ end }}
+```
+
 ## Page options
 
 These belong in a page's front matter, not in `[params.anubis2]`:
@@ -74,6 +113,7 @@ These belong in a page's front matter, not in `[params.anubis2]`:
 - `draft: true` requires `hugo server -D` for local preview and excludes the page from a normal production build.
 - `description` is used for the meta description, Open Graph/Twitter cards, and JSON-LD. Without it, a regular page uses its summary (plain text, shortened to 160 characters).
 - `images` (first entry) or `cover` sets the Open Graph / Twitter / JSON-LD / RSS image. A file name in the page bundle is used as a page resource; `/x.png` is relative to the site root, `x.png` to the page, and absolute URLs are used as is. The Open Graph / Twitter fallback is the site's `params.images`.
+- `fediverseCreator` overrides the site's `fediversecreator` for that page.
 - `favorite: true` adds a star after the title in lists and on the page.
 - `disable_feed: true` leaves the page out of RSS feeds.
 - `author` overrides the site author in the page's `author` meta tag; a string, a list, or a table with `name`. Email addresses are never printed.
@@ -187,4 +227,4 @@ The important migration is the namespace and, for some options, the option name.
 | `customCSS` / `customJS` | `customcss` / `customjs` |
 | `disableSummary` | `enablesummary` with the boolean inverted |
 
-Other theme settings such as `hidefooterattribution`, `readnextposts`, `police`, and `icp` also belong inside `params.anubis2`. For changes in v1.10.0 (Sass default, `customjs`, `openinnewtab`, post icons, section titles), see the [v1.10.0 release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.10.0). See the [full example](example-site/hugo.full.toml) when merging configuration changes; replace demo service accounts before publishing your own site.
+Other theme settings such as `hidefooterattribution`, `readnextposts`, `police`, and `icp` also belong inside `params.anubis2`. For new options in v1.11.0 (`logo`, `enableheadinganchors`, `fediversecreator`, extension hooks), see the [v1.11.0 release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.11.0). For changes in v1.10.0 (Sass default, `customjs`, `openinnewtab`, post icons, section titles), see the [v1.10.0 release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.10.0). See the [full example](example-site/hugo.full.toml) when merging configuration changes; replace demo service accounts before publishing your own site.

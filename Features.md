@@ -13,7 +13,7 @@ See the [README](README.md) for installation and [PARAMS.md](PARAMS.md) for conf
 - Figure captions, smaller muted footnotes, and decorative article link icons.
 - A print stylesheet for articles.
 
-The mobile and article styling improvements were introduced in v1.9.0. The current release is **v1.10.0**. See the [release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.10.0) for upgrade guidance.
+The mobile and article styling improvements were introduced in v1.9.0. The current release is **v1.11.0**. See the [release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.11.0) for upgrade guidance.
 
 ## Technical writing
 
@@ -42,10 +42,16 @@ Callouts take one quoted plain-text argument (Markdown is not rendered). The lab
 {{< icon "github" >}}
 ```
 
-`video` embeds an HTML5 video with controls. `src` and `type` are required; `caption` (Markdown) adds a caption, `alt` sets the accessible label (default: the caption text), and `preload` defaults to `metadata`.
+`video` embeds an HTML5 video with controls. `src` and `type` are required. Optional:
+
+- `caption` (Markdown) and `title` put the video in a bordered figure with a caption, like images; the title is shown as a heading above the caption.
+- `width`: a number of pixels (`480`) or any CSS width (`60%`, `20rem`). By default the video fills the content width.
+- `class`: added to the figure, or to the `<video>` when there is no caption or title.
+- `alt` sets the accessible label (default: the caption text, then the title).
+- `preload` defaults to `metadata`.
 
 ```markdown
-{{< video src="demo.mp4" type="video/mp4" caption="A short demo" >}}
+{{< video src="demo.mp4" type="video/mp4" title="Demo" caption="A short demo" width="60%" >}}
 ```
 
 `step` and `ai-full` are used by the ideas section below.
@@ -78,6 +84,8 @@ The home page lists only `params.mainSections` (see [PARAMS.md](PARAMS.md#site-p
 - Analytics: Google Analytics and Umami, included only in production builds.
 - Social icons, including custom SVG icons.
 - Custom CSS, optional Sass/SCSS, and custom JavaScript.
+- Extension hooks: add your own markup to `<head>`, the footer, after posts, and before or after the home page post list without copying theme templates; see [PARAMS.md](PARAMS.md#extension-hooks).
+- A site logo (an inlined SVG can follow the light/dark color mode), an option to hide the `#` heading anchors, and Mastodon `fediverse:creator` attribution; see [PARAMS.md](PARAMS.md#theme-options).
 - Canonical URLs, translated-page alternate links, Open Graph and Twitter card metadata, and structured data.
 - Page options such as `private`, `favorite`, `disable_feed`, `cover`, and bundle `icon.svg`; see [PARAMS.md](PARAMS.md#page-options).
 
@@ -85,6 +93,7 @@ The home page lists only `params.mainSections` (see [PARAMS.md](PARAMS.md#site-p
 
 Custom CSS can override these variables:
 
+- `--site-logo-height`: height of the `logo` image (default `1.75rem`).
 - `--page-title-size`: page titles (default `1.625rem`, `1.5rem` on small screens) and `--mono-font`: the code font stack. Both are set on `:root`.
 - Per color mode: `--hint-note-color`, `--hint-tip-color`, `--hint-important-color`, `--hint-warning-color`, `--hint-caution-color` (callout shortcodes), `--badge-border-color` (human-written badge), and `--img-plate-bg` / `--img-plate-padding` (the backdrop behind transparent SVG images in posts; white with padding in dark mode, none in light mode), and `--post-icon-plate` (the plate behind a post's `icon.svg`; light gray in dark mode, none in light mode).
 

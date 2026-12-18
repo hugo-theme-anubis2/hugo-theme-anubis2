@@ -156,6 +156,31 @@
   {{ end }}
 {{ end }}
 
+{{/* Mastodon handle for <meta name="fediverse:creator">, e.g. "@me@mastodon.social". */}}
+{{ $fediverseCreator := "" }}
+{{ if isset $a "fediversecreator" }}
+  {{ $fediverseCreator = string site.Params.anubis2.fediversecreator }}
+  {{ if not (findRE `^@?[^@\s]+@[^@\s]+\.[^@\s]+$` $fediverseCreator) }}
+    {{ warnf "Anubis2: params.anubis2.fediverseCreator should look like \"@name@instance.social\"; got %q" $fediverseCreator }}
+  {{ end }}
+{{ end }}
+
+{{/* "#" self-link in front of Markdown headings (read directly by render-heading.html). */}}
+{{ $enableHeadingAnchors := true }}
+{{ if isset $a "enableheadinganchors" }}
+  {{ $enableHeadingAnchors = site.Params.anubis2.enableheadinganchors }}
+{{ end }}
+
+{{/* Site logo shown instead of the text title: a file under assets/ (SVG is inlined). */}}
+{{ $logo := "" }}
+{{ if isset $a "logo" }}
+  {{ $logo = string site.Params.anubis2.logo }}
+  {{ if and $logo (not (resources.Get $logo)) }}
+    {{ warnf "Anubis2: params.anubis2.logo %q was not found under assets/; falling back to the text title" $logo }}
+    {{ $logo = "" }}
+  {{ end }}
+{{ end }}
+
 <!-- Check if all params.anubis2 parameters are valid -->
 {{ $availableParams := slice 
   "hidefooterattribution"
@@ -176,6 +201,9 @@
   "tocwordcount"
   "openinnewtab"
   "csstranspiler"
+  "fediversecreator"
+  "enableheadinganchors"
+  "logo"
 }}
 {{ range $param, $value := site.Params.anubis2 }}
     {{ if not (in $availableParams $param) }}
@@ -241,7 +269,7 @@
   {{ end }}
 {{ end }}
 
-{{ $boolTop := slice "enablecolorthemeswitcher" "enablecopycodebutton" "enablerssicon" "enablereadmorebutton" "enablemathglobally" "enablesummary" "openinnewtab" }}
+{{ $boolTop := slice "enablecolorthemeswitcher" "enablecopycodebutton" "enablerssicon" "enablereadmorebutton" "enablemathglobally" "enablesummary" "openinnewtab" "enableheadinganchors" }}
 {{ range $k := $boolTop }}
   {{ if isset $a $k }}
     {{ $t := printf "%T" (index site.Params.anubis2 $k) }}
@@ -272,5 +300,8 @@
   "openInNewTab" $openInNewTab
   "cssTranspiler" $cssTranspiler
   "services" $services
+  "fediverseCreator" $fediverseCreator
+  "enableHeadingAnchors" $enableHeadingAnchors
+  "logo" $logo
 ) }}
 {{ return $ret }}

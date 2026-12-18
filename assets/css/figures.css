@@ -31,3 +31,8 @@ article.post .content figure figcaption {
 article.post .content figure img:is([src$=".svg" i], [src*=".svg?" i]) {
   border-radius: 0;
 }
+
+/* video shortcode: title sits right above the caption text */
+figure.video-figure figcaption h4 {
+  margin: 0 0 0.25rem;
+}
