@@ -12,24 +12,28 @@
 
 {{ $socialData := hugo.Data.social.social_icons }}
 {{ range $params.socialIcons }}
-    {{ if and (isset $socialData .id) (isset . "url") }}
+    {{- $item := . }}
+    {{- /* Each entry is either {id, url} or {id, name}; "name" is filled into the
+           URL template from data/social.yaml. href values go through normal
+           html/template attribute escaping (no printf of user input); safeURL
+           only lifts the scheme allow-list so tg:// etc. keep working. */ -}}
+    {{ $href := "" }}
+    {{ $known := isset $socialData .id }}
+    {{ if isset . "url" }}
+        {{ $href = .url }}
+    {{ else if isset . "name" }}
+        {{ $tpl := "" }}
+        {{ if $known }}{{ $tpl = index $socialData .id }}{{ end }}
+        {{ if not $tpl }}
+            {{ errorf "Anubis2: params.anubis2.socialIcons: the icon %q has no URL template in data/social.yaml, so it cannot be configured with 'name'. Use { id = %q, url = \"https://...\" } instead." .id .id }}
+        {{ else }}
+            {{ $href = replace (string $tpl) "%s" (string .name) }}
+        {{ end }}
+    {{ end }}
+    {{ with $href }}
         <li>
-            <a {{ printf "href=%q" .url | safeHTMLAttr }} title="{{ humanize .id }}" aria-label="{{ humanize .id }}" rel="me">
-            {{ partial "features/font-awesome.html" (dict "iconName" .id "custom" false) }}
-            </a>
-        </li>
-    {{ else if and (isset $socialData .id) (isset . "name") }}
-        {{ $url := index $socialData .id }}
-        {{ $ref := printf $url .name }}
-        <li>
-            <a {{ printf "href=%q" $ref | safeHTMLAttr }} title="{{ humanize .id }}" aria-label="{{ humanize .id }}" rel="me">
-            {{ partial "features/font-awesome.html" (dict "iconName" .id "custom" false) }}
-            </a>
-        </li>
-    {{ else if (isset . "url") }}
-        <li>
-            <a href="{{ printf .url }}" title="{{ humanize .id }}" aria-label="{{ humanize .id }}" rel="me">
-                {{ partial "features/font-awesome.html" (dict "iconName" .id "custom" true) }}
+            <a href="{{ . | safeURL }}" title="{{ humanize $item.id }}" aria-label="{{ humanize $item.id }}" rel="me">
+            {{ partial "features/font-awesome.html" (dict "iconName" $item.id "custom" (not $known)) }}
             </a>
         </li>
     {{ end }}
