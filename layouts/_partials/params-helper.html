@@ -142,10 +142,14 @@
   {{ $openInNewTab = site.Params.anubis2.openinnewtab }}
 {{ end }}
 
-{{/* CSS transpiler for custom Sass/SCSS: "libsass" (default) or "dartsass" (needs the dart-sass binary at build time) */}}
-{{ $cssTranspiler := "libsass" }}
+{{/* CSS transpiler for custom Sass/SCSS: "dartsass" (default; needs the dart-sass
+     binary on PATH at build time) or "libsass" (only Hugo extended < v0.170). */}}
+{{ $cssTranspiler := "dartsass" }}
 {{ if isset site.Params.anubis2 "csstranspiler" }}
-  {{ $cssTranspiler = site.Params.anubis2.csstranspiler }}
+  {{ $cssTranspiler = lower (string site.Params.anubis2.csstranspiler) }}
+  {{ if not (in (slice "dartsass" "libsass") $cssTranspiler) }}
+    {{ errorf "Anubis2: Invalid params.anubis2.cssTranspiler '%s'. Must be one of: dartsass, libsass" $cssTranspiler }}
+  {{ end }}
 {{ end }}
 
 <!-- Check if all params.anubis2 parameters are valid -->
@@ -183,28 +187,6 @@
         {{ warnf "Anubis2: params.anubis2.services.%v is not a valid parameter" $param }}
     {{ end }}
     {{ $services = merge $services (dict $param $value) }}
-{{ end }}
-
-<!-- Migration warnings for legacy camelCase keys -->
-{{ with site.Params.anubis2.services }}
-  {{ if isset . "googleAnalytics" }}
-    {{ warnf "Anubis2: Found legacy key 'params.anubis2.services.googleAnalytics' — use 'googleanalytics' (lowercase)." }}
-  {{ end }}
-{{ end }}
-{{ $legacyFields := slice "repoId" "categoryId" "issueTerm" "shortName" "shareUrl" "dataMapping" "lazyLoad" }}
-{{ range $svc, $cfg := site.Params.anubis2.services }}
-  {{ range $legacy := $legacyFields }}
-    {{ if isset $cfg $legacy }}
-      {{ warnf "Anubis2: Found legacy key 'params.anubis2.services.%s.%s' — use lowercase '%s'." $svc $legacy (lower $legacy) }}
-    {{ end }}
-  {{ end }}
-{{ end }}
-
-{{ $legacyTop := slice "colorTheme" "enableColorThemeSwitcher" "enableCopyCodeButton" "enableReadMoreButton" "hideFooterAttribution" "enableRssIcon" "readNextPosts" "socialIcons" "enableMathGlobally" "customCSS" "customJS" "enableSummary" "tocWordCount" "openInNewTab" }}
-{{ range $k := $legacyTop }}
-  {{ if isset site.Params.anubis2 $k }}
-    {{ warnf "Anubis2: Found legacy key 'params.anubis2.%s' — use lowercase '%s'." $k (lower $k) }}
-  {{ end }}
 {{ end }}
 
 <!-- Validate required service parameters using a central definition -->
