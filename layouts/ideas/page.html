@@ -52,4 +52,7 @@
   {{- end }}
 
 </article>
+
+{{- /* Site hook: layouts/_partials/extend/post-after.html, as on regular pages. */}}
+{{ partial "extend.html" (dict "name" "post-after" "page" .) }}
 {{ end }}

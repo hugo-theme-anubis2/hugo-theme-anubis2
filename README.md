@@ -17,10 +17,8 @@ A minimal Hugo theme for personal blogs and technical writing, with readable cod
 - Light, dark, and system-following color modes, with a manual switcher.
 - Multilingual pages, language switching, and RSS feeds.
 - Collapsible table of contents, syntax highlighting, code copying, Mermaid diagrams, and opt-in MathJax.
-- Giscus, Disqus, and Utterances comments; Google Analytics and Umami integration.
-- Mobile reading layouts: single-row scrollable navigation, responsive titles, and independently scrolling code blocks and wide tables.
-- Figure captions, smaller muted footnotes, and subtle icons on article text links.
-- Open Graph, Twitter card, and JSON-LD metadata, plus a print stylesheet.
+- Phone layouts: navigation wraps onto more lines, and code blocks and wide tables scroll on their own.
+- Giscus, Disqus, and Utterances comments; Google Analytics and Umami; Open Graph, Twitter card, and JSON-LD metadata.
 
 ## Screenshots
 
@@ -59,7 +57,7 @@ claude "Help me install the Hugo theme https://github.com/hugo-theme-anubis2/hug
 
 Or follow the steps below.
 
-Install [Hugo](https://gohugo.io/installation/) and Git. The theme requires **Hugo 0.158.0 or later**; the quick start and both example configurations are verified with **Hugo 0.172.4**, the version pinned in `netlify.toml`. The built-in styles use plain CSS, so the standard Hugo edition is enough. Additional Sass requirements are described below.
+Install [Hugo](https://gohugo.io/installation/) **0.158.0 or later** (tested with 0.172.4) and Git. The standard Hugo edition is enough.
 
 ### Create a site and install the theme
 
@@ -86,13 +84,7 @@ path = "github.com/hugo-theme-anubis2/hugo-theme-anubis2"
 
 With modules, the theme is not under `themes/anubis2`: copy an example configuration from the repository and remove its `theme` line.
 
-For a new site, replace the generated configuration with the minimal example:
-
-```bash
-cp themes/anubis2/example-site/hugo.minimal.toml hugo.toml
-```
-
-The minimal configuration is:
+For a new site, replace the generated `hugo.toml` with the [minimal example](example-site/hugo.minimal.toml):
 
 ```toml
 baseURL = "https://example.org/"
@@ -122,7 +114,7 @@ hugo new content posts/hello-world.md
 hugo server -D
 ```
 
-Add Markdown below the front matter in `content/posts/hello-world.md`, then open [localhost:1313](http://localhost:1313/). New posts are drafts; `-D` includes them in the preview. Set `draft = false` in TOML front matter (or `draft: false` in YAML) when the post is ready to publish, then run `hugo` to build the site into `public/`.
+Add Markdown below the front matter in `content/posts/hello-world.md`, then open [localhost:1313](http://localhost:1313/). New posts are drafts (`-D` shows them). Set `draft = false` to publish, then run `hugo` to build into `public/`.
 
 When cloning a site that already uses this theme, initialize its submodules before building:
 
@@ -132,7 +124,7 @@ git submodule update --init --recursive
 
 ## Common configuration
 
-Theme settings belong under `params.anubis2`. These docs use lowercase parameter keys consistently. Hugo normalizes keys in `params`, so existing camelCase settings such as `colorTheme` and `repoId` also work; they do not need a case-only migration.
+Theme settings belong under `params.anubis2`.
 
 For navigation, add menu entries to `hugo.toml`. A menu item links to a page; it does not create that page.
 
@@ -175,17 +167,8 @@ article.post .content a[href]::after {
 }
 ```
 
-### Optional Sass/SCSS
-
-Plain CSS needs no Sass compiler. For custom `.scss` or `.sass` assets, install [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) on both your development and build hosts, and add these settings to `[params.anubis2]`:
-
-```toml
-csstranspiler = "dartsass" # the default
-customcss = ["css/custom.scss"]
-```
-
-The default transpiler is `dartsass`, so setting it explicitly is optional. LibSass was deprecated in Hugo v0.153.0 and removed in v0.170.0; `csstranspiler = "libsass"` only works on older Hugo extended builds. If a `.scss` or `.sass` file cannot be compiled, the build stops with an explanatory error. The full example keeps its Sass demonstration commented out so it can build without an additional compiler.
+For `.scss` or `.sass` files, install [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) on your build host and list them in `customcss`. See [PARAMS.md](PARAMS.md#theme-options) for details.
 
 ## License
 
-[MIT](LICENSE) © Junyi, 2024.
+[MIT](LICENSE) © Junyi, 2020.

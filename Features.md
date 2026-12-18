@@ -7,13 +7,9 @@ See the [README](README.md) for installation and [PARAMS.md](PARAMS.md) for conf
 - Light, dark, and system-following color modes with a manual switcher.
 - Multilingual pages and language switching.
 - Collapsible table of contents, post summaries, related posts, and RSS.
-- Mobile navigation stays on one line and scrolls horizontally when needed.
-- Mobile article titles and language links occupy separate lines; metadata wraps naturally.
-- Wide data tables and code blocks scroll within the reading column.
+- On phones, navigation items share the row and wrap onto more lines when needed; titles, metadata, code blocks, and wide tables adapt to the narrow column.
 - Figure captions, smaller muted footnotes, and decorative article link icons.
 - A print stylesheet for articles.
-
-The mobile and article styling improvements were introduced in v1.9.0. The current release is **v1.11.0**. See the [release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.11.0) for upgrade guidance.
 
 ## Technical writing
 
@@ -36,7 +32,7 @@ Callouts take one quoted plain-text argument (Markdown is not rendered). The lab
 {{< caution "Shown with a Caution label." >}}
 ```
 
-`icon` inlines one of the theme's [Tabler icons](layouts/_partials/tabler-icons/) at text size; the [social icons demo](example-site/content/posts/icons.md) shows them all. Add your own as `layouts/_partials/tabler-icons/<id>.svg` in your site.
+`icon` inlines one of the theme's [Tabler icons](layouts/_partials/tabler-icons/) at text size; the [social icons demo](example-site/content/posts/icons.md) shows them all. Add your own as `layouts/_partials/tabler-icons/<id>.svg` in your site. (Custom social icons go in a different place, `static/tabler-icons/`; see [PARAMS.md](PARAMS.md#social-icons).)
 
 ```markdown
 {{< icon "github" >}}
@@ -84,8 +80,8 @@ The home page lists only `params.mainSections` (see [PARAMS.md](PARAMS.md#site-p
 - Analytics: Google Analytics and Umami, included only in production builds.
 - Social icons, including custom SVG icons.
 - Custom CSS, optional Sass/SCSS, and custom JavaScript.
-- Extension hooks: add your own markup to `<head>`, the footer, after posts, and before or after the home page post list without copying theme templates; see [PARAMS.md](PARAMS.md#extension-hooks).
-- A site logo (an inlined SVG can follow the light/dark color mode), an option to hide the `#` heading anchors, and Mastodon `fediverse:creator` attribution; see [PARAMS.md](PARAMS.md#theme-options).
+- [Extension hooks](PARAMS.md#extension-hooks) for your own markup in `<head>`, the footer, after posts, and around the home page list.
+- [Site logo, heading-anchor switch, and `fediverse:creator`](PARAMS.md#theme-options).
 - Canonical URLs, translated-page alternate links, Open Graph and Twitter card metadata, and structured data.
 - Page options such as `private`, `favorite`, `disable_feed`, `cover`, and bundle `icon.svg`; see [PARAMS.md](PARAMS.md#page-options).
 
@@ -93,11 +89,17 @@ The home page lists only `params.mainSections` (see [PARAMS.md](PARAMS.md#site-p
 
 Custom CSS can override these variables:
 
-- `--site-logo-height`: height of the `logo` image (default `1.75rem`).
-- `--page-title-size`: page titles (default `1.625rem`, `1.5rem` on small screens) and `--mono-font`: the code font stack. Both are set on `:root`.
-- Per color mode: `--hint-note-color`, `--hint-tip-color`, `--hint-important-color`, `--hint-warning-color`, `--hint-caution-color` (callout shortcodes), `--badge-border-color` (human-written badge), and `--img-plate-bg` / `--img-plate-padding` (the backdrop behind transparent SVG images in posts; white with padding in dark mode, none in light mode), and `--post-icon-plate` (the plate behind a post's `icon.svg`; light gray in dark mode, none in light mode).
+| Variable | Controls |
+| --- | --- |
+| `--site-logo-height` | Height of the `logo` image (default `1.75rem`). |
+| `--page-title-size` | Page titles (default `1.625rem`, `1.5rem` on small screens). |
+| `--mono-font` | The code font stack. |
+| `--hint-note-color`, `--hint-tip-color`, `--hint-important-color`, `--hint-warning-color`, `--hint-caution-color` | Callout shortcode colors. |
+| `--badge-border-color` | Border of the human-written badge. |
+| `--img-plate-bg`, `--img-plate-padding` | Backdrop behind transparent SVG images in posts (white with padding in dark mode, none in light mode). |
+| `--post-icon-plate` | Plate behind a post's `icon.svg` (light gray in dark mode, none in light mode). |
 
-The color-mode variables are set on `html[data-theme="light"]` and `html[data-theme="dark"]`, so use the same selectors to override them. For example, to turn off the SVG backdrop:
+The first three are set on `:root`. The rest are set per color mode on `html[data-theme="light"]` and `html[data-theme="dark"]`, so override them with the same selectors. For example, to turn off the SVG backdrop:
 
 ```css
 html[data-theme="dark"] {
@@ -108,4 +110,4 @@ html[data-theme="dark"] {
 
 ## Example content
 
-The [example site](example-site/content/posts/) includes Markdown, code, math, diagram, and summary-rendering examples. These are demonstration fixtures, not a claim of automated test coverage.
+The [example site](example-site/content/posts/) includes Markdown, code, math, diagram, and summary-rendering examples.

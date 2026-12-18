@@ -1,8 +1,8 @@
 # Anubis2 configuration reference
 
-Theme options belong under `[params.anubis2]` in `hugo.toml` (or the equivalent YAML/JSON namespace). Hugo normalizes keys in `params`: `colorTheme` and `colortheme`, for example, refer to the same option. These docs and the example configurations use lowercase theme keys for consistency. CamelCase does not require a case-only migration.
+Theme options belong under `[params.anubis2]` in `hugo.toml` (or the equivalent YAML/JSON namespace). Hugo normalizes keys in `params`: `colorTheme` and `colortheme`, for example, refer to the same option.
 
-The defaults below come from [params-helper.html](layouts/_partials/params-helper.html). The minimal example explicitly chooses `colortheme = "auto"`; the theme's fallback when the setting is omitted is `"light"`.
+The defaults below come from [params-helper.html](layouts/_partials/params-helper.html).
 
 ## Theme options
 
@@ -65,7 +65,7 @@ socialicons = [
 ]
 ```
 
-Known IDs are listed in [data/social.yaml](data/social.yaml). Known providers also accept `{ id, name }`, where `name` is substituted into the provider's URL template; explicit URLs are preferable. Providers without a URL template in data/social.yaml (for example `gitlab`, `medium`, `notion`) and custom IDs must use `{ id, url }`; `{ id, name }` for them stops the build with an explanatory error. Custom IDs use SVG files in your site at `static/tabler-icons/<id>.svg` (not `fa-icons/`); the SVG is inlined, so use `stroke="currentColor"` or `fill="currentColor"` to follow the color mode. The `docs` icon is built into the icon renderer. Check [the icon renderer](layouts/_partials/features/font-awesome.html) when adding an icon.
+Known IDs are listed in [data/social.yaml](data/social.yaml). Known providers also accept `{ id, name }`, where `name` is substituted into the provider's URL template; explicit URLs are preferable. Providers without a URL template in data/social.yaml (for example `gitlab`, `medium`, `notion`) and custom IDs must use `{ id, url }`; `{ id, name }` for them stops the build with an explanatory error. Custom IDs use SVG files in your site at `static/tabler-icons/<id>.svg` (not `fa-icons/`, and not the `layouts/_partials/tabler-icons/` folder that the `icon` shortcode reads); the SVG is inlined, so use `stroke="currentColor"` or `fill="currentColor"` to follow the color mode. The `docs` icon is built into the icon renderer. Check [the icon renderer](layouts/_partials/features/font-awesome.html) when adding an icon.
 
 ## Site logo
 
@@ -90,7 +90,7 @@ To add markup without copying a theme template, create any of these files in you
 | --- | --- |
 | `layouts/_partials/extend/head.html` | At the end of `<head>` on every page (meta tags, analytics, styles). |
 | `layouts/_partials/extend/footer.html` | In the footer, after the registration numbers and before the Hugo/theme attribution. |
-| `layouts/_partials/extend/post-after.html` | On posts and pages, after the content and before "Read next" and comments. Not rendered on private pages. |
+| `layouts/_partials/extend/post-after.html` | On posts, pages, and ideas, after the content and before "Read next" and comments. Not rendered on private pages. |
 | `layouts/_partials/extend/home-before.html` | On the home page, after the `_index.md` content and before the post list. |
 | `layouts/_partials/extend/home-after.html` | On the home page, after the post list and pagination. |
 
@@ -127,7 +127,7 @@ These belong in a page's front matter, not in `[params.anubis2]`:
     [cascade.target]
       path = "{/hidden,/hidden/**}"
   ```
-  or put `build: { publishResources: false }` in each private page's front matter. (A theme cannot do this: Hugo ignores `cascade` in a theme's configuration, and a cascade target cannot match a front-matter value.)
+  or put `build: { publishResources: false }` in each private page's front matter.
 
 A page bundle can include an `icon.svg` next to its `index.md`. It is shown before the title in lists and on the page in its own colors. In dark mode it sits on a small light plate so dark artwork stays visible; override `--post-icon-plate` in custom CSS to change or remove the plate.
 
@@ -227,4 +227,4 @@ The important migration is the namespace and, for some options, the option name.
 | `customCSS` / `customJS` | `customcss` / `customjs` |
 | `disableSummary` | `enablesummary` with the boolean inverted |
 
-Other theme settings such as `hidefooterattribution`, `readnextposts`, `police`, and `icp` also belong inside `params.anubis2`. For new options in v1.11.0 (`logo`, `enableheadinganchors`, `fediversecreator`, extension hooks), see the [v1.11.0 release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.11.0). For changes in v1.10.0 (Sass default, `customjs`, `openinnewtab`, post icons, section titles), see the [v1.10.0 release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.10.0). See the [full example](example-site/hugo.full.toml) when merging configuration changes; replace demo service accounts before publishing your own site.
+Other theme settings such as `hidefooterattribution`, `readnextposts`, `police`, and `icp` also belong inside `params.anubis2`. Changes in each version are listed on the [Releases](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases) page.
