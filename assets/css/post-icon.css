@@ -1,15 +1,15 @@
-/* Post icon: a bundle's icon.svg shown before the post title.
-   The template sets --post-icon: url(...) on the title element; the icon is
-   used as a mask over currentColor, so it takes the title's text colour and
-   stays visible in both light and dark mode. */
+/* Post icon: a bundle's icon.svg shown before the post title, in its own
+   colours. The template sets --post-icon: url(...) on the title element.
+   In dark mode the icon sits on a small light plate (--post-icon-plate) so
+   dark artwork stays visible. */
 .has-post-icon::before {
     content: "";
     display: inline-block;
     width: 1.2rem;
     height: 1.2rem;
-    margin-right: 4px;
-    vertical-align: baseline;
-    background-color: currentColor;
-    -webkit-mask: var(--post-icon) no-repeat left center / contain;
-    mask: var(--post-icon) no-repeat left center / contain;
+    padding: 2px;
+    margin-right: 6px;
+    vertical-align: -0.15em;
+    border-radius: 4px;
+    background: var(--post-icon) center / contain no-repeat content-box padding-box var(--post-icon-plate, transparent);
 }

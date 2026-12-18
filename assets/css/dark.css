@@ -45,6 +45,7 @@
 
         /* backdrop behind transparent SVG illustrations */
         --img-plate-bg: #ffffff;
+        --post-icon-plate: #e8eaed;
         --img-plate-padding: 0.75rem;
     }
 }
@@ -95,5 +96,6 @@ html[data-theme='dark'] {
 
     /* backdrop behind transparent SVG illustrations */
     --img-plate-bg: #ffffff;
+    --post-icon-plate: #e8eaed;
     --img-plate-padding: 0.75rem;
 }

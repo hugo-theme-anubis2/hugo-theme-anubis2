@@ -7,7 +7,7 @@
     <article class="post-list h-feed post-card">
         <div class="post-header">
             <header>
-                {{- /* bundle icon.svg -> CSS mask in currentColor, see assets/css/post-icon.css */}}
+                {{- /* bundle icon.svg shown via --post-icon, see assets/css/post-icon.css */}}
                 {{- $icon := .Resources.GetMatch "icon.svg" }}
                 <h2 class="p-name post-title{{ if .Params.favorite }} favorite{{end}}{{ if .Draft }} draft{{end}}{{ with $icon }} has-post-icon{{ end }}"{{ with $icon }} style="--post-icon: url({{ .RelPermalink }})"{{ end }}>
                     <a class="u-url" href="{{ .RelPermalink }}">{{ trim .Title " " | markdownify }}</a>

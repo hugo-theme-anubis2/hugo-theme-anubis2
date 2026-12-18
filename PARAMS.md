@@ -89,7 +89,7 @@ These belong in a page's front matter, not in `[params.anubis2]`:
   ```
   or put `build: { publishResources: false }` in each private page's front matter. (A theme cannot do this: Hugo ignores `cascade` in a theme's configuration, and a cascade target cannot match a front-matter value.)
 
-A page bundle can include an `icon.svg` next to its `index.md`. It is shown before the title in lists and on the page, as a single-color mask in the title's text color, so it stays visible in both color modes; multicolor icons appear monochrome.
+A page bundle can include an `icon.svg` next to its `index.md`. It is shown before the title in lists and on the page in its own colors. In dark mode it sits on a small light plate so dark artwork stays visible; override `--post-icon-plate` in custom CSS to change or remove the plate.
 
 MathJax recognizes `$…$` / `\(…\)` inline and `$$…$$` / `\[…\]` display math. So that Markdown does not alter TeX (for example `\,` or `_`), enable Goldmark's passthrough extension in the site configuration:
 

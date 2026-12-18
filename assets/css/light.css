@@ -45,6 +45,7 @@
 
     /* backdrop behind transparent SVG illustrations (only needed in dark mode) */
     --img-plate-bg: transparent;
+    --post-icon-plate: transparent;
     --img-plate-padding: 0;
   }
 }
@@ -94,5 +95,6 @@ html[data-theme="light"] {
 
   /* backdrop behind transparent SVG illustrations (only needed in dark mode) */
   --img-plate-bg: transparent;
+  --post-icon-plate: transparent;
   --img-plate-padding: 0;
 }

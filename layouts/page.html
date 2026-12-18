@@ -9,7 +9,7 @@
             <div class="post-header">
                 <div class="post-title-row{{ if .Params.humanDeclared }} has-decl{{ end }}">
                 <header>
-                    {{- /* bundle icon.svg -> CSS mask in currentColor, see assets/css/post-icon.css */}}
+                    {{- /* bundle icon.svg shown via --post-icon, see assets/css/post-icon.css */}}
                     {{- $icon := .Resources.GetMatch "icon.svg" }}
                     <h1 class="p-name post-title{{ if .Params.favorite }} favorite{{end}}{{ if .Draft }} draft{{end}}{{ with $icon }} has-post-icon{{ end }}"{{ with $icon }} style="--post-icon: url({{ .RelPermalink }})"{{ end }}>{{ trim .Title  " " | markdownify }}</h1>
                     {{ partial "post-language-switcher.html" . }}

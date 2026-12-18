@@ -86,7 +86,7 @@ The home page lists only `params.mainSections` (see [PARAMS.md](PARAMS.md#site-p
 Custom CSS can override these variables:
 
 - `--page-title-size`: page titles (default `1.625rem`, `1.5rem` on small screens) and `--mono-font`: the code font stack. Both are set on `:root`.
-- Per color mode: `--hint-note-color`, `--hint-tip-color`, `--hint-important-color`, `--hint-warning-color`, `--hint-caution-color` (callout shortcodes), `--badge-border-color` (human-written badge), and `--img-plate-bg` / `--img-plate-padding` (the backdrop behind transparent SVG images in posts; white with padding in dark mode, none in light mode).
+- Per color mode: `--hint-note-color`, `--hint-tip-color`, `--hint-important-color`, `--hint-warning-color`, `--hint-caution-color` (callout shortcodes), `--badge-border-color` (human-written badge), and `--img-plate-bg` / `--img-plate-padding` (the backdrop behind transparent SVG images in posts; white with padding in dark mode, none in light mode), and `--post-icon-plate` (the plate behind a post's `icon.svg`; light gray in dark mode, none in light mode).
 
 The color-mode variables are set on `html[data-theme="light"]` and `html[data-theme="dark"]`, so use the same selectors to override them. For example, to turn off the SVG backdrop:
 
