@@ -54,3 +54,70 @@ toOldPost:
 
 videoIsNotSupported:
   other: "Ваш браузер не поддерживает видео"
+
+# --- templates ---
+toggleTheme:
+  other: "Переключить цветовую тему"
+
+humanDeclTitle:
+  other: "Заявление об авторстве человека"
+
+humanDeclDesc:
+  other: "Автор заявляет, что статья написана человеком; основные данные и утверждения не сгенерированы ИИ (ИИ использовался только для правки формулировок)."
+
+author:
+  other: "автор"
+
+Authors:
+  other: "Авторы"
+
+tableOfContents:
+  other: "Содержание"
+
+notFoundTitle:
+  other: "Страница не найдена"
+
+notFoundDesc:
+  other: "К сожалению, запрошенная страница не существует или была перемещена."
+
+notFoundGoHome:
+  other: "На главную"
+
+notFoundBrowse:
+  other: "Перейти: {{ .Section }}"
+
+privatePageTitle:
+  other: "Закрытая страница"
+
+privatePageDesc:
+  other: "Эта страница закрыта."
+
+keyTakeaway:
+  other: "key takeaway"
+
+ideaTags:
+  other: "tags"
+
+ideaStillRaw:
+  other: "still raw"
+
+showFullResponse:
+  other: "показать полный ответ"
+
+viewStatistics:
+  other: "Статистика сайта"
+
+postCount:
+  one: "{{ .Count }} запись"
+  few: "{{ .Count }} записи"
+  many: "{{ .Count }} записей"
+  other: "{{ .Count }} записи"
+
+noPosts:
+  other: "Записей пока нет"
+
+pagination:
+  other: "Навигация по страницам"
+
+pageXOfY:
+  other: "Страница {{ .Current }} из {{ .Total }}"

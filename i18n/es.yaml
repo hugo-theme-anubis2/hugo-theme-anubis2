@@ -39,3 +39,78 @@ skipToContent:
 
 readNext:
   other: "Leer el siguiente"
+
+# --- templates ---
+lastMod:
+  other: "Última modificación:"
+
+videoIsNotSupported:
+  other: "Tu navegador no admite vídeo"
+
+toggleTheme:
+  other: "Cambiar tema de color"
+
+humanDeclTitle:
+  other: "Declaración de autoría humana"
+
+humanDeclDesc:
+  other: "El autor declara que este artículo fue escrito por una persona; sus datos y afirmaciones principales no fueron generados por IA (la IA solo se usó para pulir la redacción)."
+
+author:
+  other: "autor"
+
+Authors:
+  other: "Autores"
+
+toAllAuthors:
+  other: "a todos los autores"
+
+tableOfContents:
+  other: "Índice"
+
+notFoundTitle:
+  other: "Página no encontrada"
+
+notFoundDesc:
+  other: "Lo sentimos, la página que buscas no existe o se ha movido."
+
+notFoundGoHome:
+  other: "Ir a la página de inicio"
+
+notFoundBrowse:
+  other: "Ver {{ .Section }}"
+
+privatePageTitle:
+  other: "Página privada"
+
+privatePageDesc:
+  other: "Esta página es privada."
+
+keyTakeaway:
+  other: "key takeaway"
+
+ideaTags:
+  other: "tags"
+
+ideaStillRaw:
+  other: "still raw"
+
+showFullResponse:
+  other: "mostrar respuesta completa"
+
+viewStatistics:
+  other: "Ver estadísticas del sitio"
+
+postCount:
+  one: "{{ .Count }} entrada"
+  many: "{{ .Count }} entradas"
+  other: "{{ .Count }} entradas"
+
+noPosts:
+  other: "Aún no hay entradas"
+
+pagination:
+  other: "Paginación"
+
+pageXOfY:
+  other: "Página {{ .Current }} de {{ .Total }}"

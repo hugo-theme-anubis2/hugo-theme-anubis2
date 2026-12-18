@@ -39,3 +39,79 @@ skipToContent:
 
 readNext:
   other: "Czytaj dalej"
+
+# --- templates ---
+lastMod:
+  other: "Ostatnia modyfikacja:"
+
+videoIsNotSupported:
+  other: "Twoja przeglądarka nie obsługuje wideo"
+
+toggleTheme:
+  other: "Przełącz motyw kolorystyczny"
+
+humanDeclTitle:
+  other: "Deklaracja autorstwa człowieka"
+
+humanDeclDesc:
+  other: "Autor oświadcza, że artykuł został napisany przez człowieka; kluczowe dane i twierdzenia nie zostały wygenerowane przez AI (AI służyła wyłącznie do redakcji językowej)."
+
+author:
+  other: "autor"
+
+Authors:
+  other: "Autorzy"
+
+toAllAuthors:
+  other: "do wszystkich autorów"
+
+tableOfContents:
+  other: "Spis treści"
+
+notFoundTitle:
+  other: "Nie znaleziono strony"
+
+notFoundDesc:
+  other: "Niestety, szukana strona nie istnieje lub została przeniesiona."
+
+notFoundGoHome:
+  other: "Przejdź do strony głównej"
+
+notFoundBrowse:
+  other: "Przeglądaj: {{ .Section }}"
+
+privatePageTitle:
+  other: "Strona prywatna"
+
+privatePageDesc:
+  other: "Ta strona jest prywatna."
+
+keyTakeaway:
+  other: "key takeaway"
+
+ideaTags:
+  other: "tags"
+
+ideaStillRaw:
+  other: "still raw"
+
+showFullResponse:
+  other: "pokaż pełną odpowiedź"
+
+viewStatistics:
+  other: "Zobacz statystyki witryny"
+
+postCount:
+  one: "{{ .Count }} wpis"
+  few: "{{ .Count }} wpisy"
+  many: "{{ .Count }} wpisów"
+  other: "{{ .Count }} wpisu"
+
+noPosts:
+  other: "Brak wpisów"
+
+pagination:
+  other: "Paginacja"
+
+pageXOfY:
+  other: "Strona {{ .Current }} z {{ .Total }}"
