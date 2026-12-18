@@ -25,11 +25,11 @@ This article offers a sample of basic Markdown syntax that can be used in Hugo c
 
 {{< tip "This is a tip to help users."  >}}
 
-{{< caution "This is a warning to alert users." >}}
+{{< important "This is important information users should not miss." >}}
 
-{{< important "This is a danger to warn users." >}}
+{{< warning "This is a warning about something that needs attention." >}}
 
-{{< warning "This is a success message." >}}
+{{< caution "This is a caution about possible negative consequences." >}}
 
 <!--more-->
 

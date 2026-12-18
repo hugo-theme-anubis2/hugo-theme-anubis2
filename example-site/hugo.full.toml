@@ -81,7 +81,6 @@ limit = 40 # how many posts to include in the feed
             # Umami Analytics https://umami.is/
             id = "e4f661ff-9a8c-49d4-b3cc-2efe553e3973"                                            # Website ID
             url = "https://umami.xtra.science/script.js"
-            datacache = false
             dnt       = false
             # if shareurl is set, a button will be shown on the end of each page
             shareurl = "https://cloud.umami.is/share/CUTKp6yiDQllAqq9/hugo-theme-anubis2.netlify.app"
