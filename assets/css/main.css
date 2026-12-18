@@ -3,8 +3,6 @@
 :root {
     --card-border-radius: 0.5rem;
     --card-margin: 1.5rem;
-    --icon-margin-left: 1rem;
-    --icon-margin-top: 1rem;
 }
 
 html {
@@ -160,10 +158,6 @@ a.skip-main:active {
 /* Table */
 thead {
     background: var(--thead-bg-color);
-}
-
-.table-wrapper {
-    overflow-x: auto;
 }
 
 table {
@@ -530,33 +524,6 @@ article:not(:last-of-type) {
     display: inline;
 }
 
-.post-navigation {
-    background: var(--nav-bg-color);
-    text-align: center;
-    margin-top: 1rem;
-    max-width: 100%;
-    padding: 0.5rem 0;
-}
-
-.post-navigation a:first-of-type {
-    margin-left: 0;
-}
-
-.post-navigation a {
-    color: var(--nav-link-color);
-    margin-left: 2rem;
-}
-
-.post-navigation a:hover,
-.post-navigation a:focus,
-.post-navigation a:active {
-    color: var(--link-state-color);
-}
-
-.post-list {
-    border: #777;
-}
-
 .post-short-list .post-title {
     display: inline;
 }
@@ -608,92 +575,21 @@ article header :is(h1, h2) a {
     line-height: 2rem;
 }
 
-.post h1,
-.post h2,
-.post h3,
-.post h4,
-.post h5,
-.post h6 {
+.post :is(h1, h2, h3, h4, h5, h6) {
     position: relative;
 }
 
-.post h1 a,
-.post h2 a,
-.post h3 a,
-.post h4 a,
-.post h5 a,
-.post h6 a {
-    opacity: 1;
+.post :is(h1, h2, h3, h4, h5, h6) a,
+.post :is(h1, h2, h3, h4, h5, h6) a:is(:hover, :focus, :active) {
     border-bottom: none;
 }
 
-.post h1:hover a,
-.post h2:hover a,
-.post h3:hover a,
-.post h4:hover a,
-.post h5:hover a,
-.post h6:hover a {
-    opacity: 1;
-    border-bottom: none;
-}
-
-.post h1 a:hover,
-.post h1 a:focus,
-.post h1 a:active,
-.post h2 a:hover,
-.post h2 a:focus,
-.post h2 a:active,
-.post h3 a:hover,
-.post h3 a:focus,
-.post h3 a:active,
-.post h4 a:hover,
-.post h4 a:focus,
-.post h4 a:active,
-.post h5 a:hover,
-.post h5 a:focus,
-.post h5 a:active,
-.post h6 a:hover,
-.post h6 a:focus,
-.post h6 a:active {
-    border-bottom: none;
-}
-
-.post h1 svg,
-.post h2 svg,
-.post h3 svg,
-.post h4 svg,
-.post h5 svg,
-.post h6 svg {
+.post :is(h1, h2, h3, h4, h5, h6) svg {
     stroke: var(--svg-color);
 }
 
-.post h1 svg:hover,
-.post h1 svg:focus,
-.post h1 svg:active,
-.post h2 svg:hover,
-.post h2 svg:focus,
-.post h2 svg:active,
-.post h3 svg:hover,
-.post h3 svg:focus,
-.post h3 svg:active,
-.post h4 svg:hover,
-.post h4 svg:focus,
-.post h4 svg:active,
-.post h5 svg:hover,
-.post h5 svg:focus,
-.post h5 svg:active,
-.post h6 svg:hover,
-.post h6 svg:focus,
-.post h6 svg:active {
+.post :is(h1, h2, h3, h4, h5, h6) svg:is(:hover, :focus, :active) {
     stroke: var(--svg-state-color);
-}
-
-.post-list .post-info {
-    color: var(--post-info-color);
-    font-size: 12px;
-    margin-top: 1em;
-    display: block;
-    gap: 1rem;
 }
 
 .post-info {
@@ -710,6 +606,10 @@ article header :is(h1, h2) a {
 
 .post-info a:hover {
     color: var(--link-state-color);
+}
+
+.post-list .post-info {
+    display: block;
 }
 
 .post-short-list .post-info {
@@ -794,25 +694,9 @@ article video {
     margin: 1.5em auto;
 }
 
-code.has-jax {
-    -webkit-font-smoothing: antialiased;
-    background: inherit !important;
-    border: none !important;
-    font-size: 100%;
-}
-
 .read-more {
     margin: 1em 0;
     font-size: 14px;
-}
-
-.divider {
-    border-top: thin solid var(--hr-color);
-    display: block;
-    height: 1px;
-    border: 0;
-    width: 25%;
-    margin: 1rem auto;
 }
 
 .post-summary {
@@ -898,15 +782,11 @@ code.has-jax {
 .pagination-item a:hover,
 .pagination-item a:focus {
     color: var(--link-state-color);
+    border-bottom: 0;
 }
 
 .disabled {
     visibility: hidden;
-}
-
-.pagination-item a:hover,
-.pagination-item a:focus {
-    border-bottom: 0;
 }
 
 .post-pagination .pagination-item {
@@ -973,13 +853,6 @@ ul.footer-menu>li {
     margin-right: 1rem;
 }
 
-.theme-switcher {
-    color: var(--switcher-color);
-    /* padding: 0.5rem 1rem; */
-    margin: var(--icon-margin-top) 0 0 var(--icon-margin-left);
-    cursor: pointer;
-}
-
 /* .h-card {
     display: none;
 } */
@@ -987,7 +860,6 @@ ul.footer-menu>li {
 /* Copy code  */
 .highlight {
     position: relative;
-    overflow: visible;
 }
 
 .highlight:hover .highlight-copy-btn {
@@ -1076,33 +948,9 @@ ul.footer-menu>li {
 /* Media Queries */
 
 @media (max-width: 840px) {
-    .main-wrapper {
-        margin: 0;
-        max-width: none;
-        overflow-x: hidden;
-        padding-left: 25px;
-        padding-right: 25px;
-    }
-
-    .container {
-        max-width: 90%;
-        margin: 0 auto;
-        word-wrap: break-word;
-    }
-
     .pagination-item {
         padding: 0.5rem 0.5rem;
         font-size: 0.8rem;
-    }
-
-    .post-navigation {
-        background: var(--pagination-bg-color);
-        text-align: center;
-        padding: 0.5rem 0;
-    }
-
-    .post-navigation a {
-        margin-left: 0.5rem;
     }
 
     .post-pagination .pagination-item {

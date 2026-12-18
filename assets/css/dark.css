@@ -32,8 +32,6 @@
 
         --post-info-color: #9a9a9a;
 
-        --switcher-color: #fff;
-
         --svg-color: #ccc;
         --svg-state-color: #ff5858;
     }
@@ -71,8 +69,6 @@ html[data-theme='dark'] {
     --pagination-border-radius: 5px;
 
     --post-info-color: #9a9a9a;
-
-    --switcher-color: #fff;
 
     --svg-color: #ccc;
     --svg-state-color: #ff5858;
