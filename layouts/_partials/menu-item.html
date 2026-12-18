@@ -22,14 +22,15 @@
   {{- /* .URL already carries the baseURL path but not the language prefix, so
          start from the URL as written in the config. */ -}}
   {{- $raw := $entry.MenuConfig.URL | default $entry.URL -}}
-  {{- $ru := urls.Parse $raw -}}
-  {{- if or $ru.Scheme $ru.Host -}}
+  {{- if findRE `^(?i)([a-z][a-z0-9+.-]*:|//)` $raw 1 -}}
     {{- $href = $raw -}}
   {{- else -}}
     {{- $href = absLangURL (strings.TrimPrefix "/" $raw) -}}
   {{- end -}}
-  {{- $u := urls.Parse $href -}}
-  {{- if eq $u.Host (urls.Parse site.Home.Permalink).Host -}}
+  {{- $u := dict "Host" "" -}}
+  {{- $parsed := try (urls.Parse $href) -}}
+  {{- if not $parsed.Err }}{{ $u = $parsed.Value }}{{ end -}}
+  {{- if and $u.Host (eq $u.Host (urls.Parse site.Home.Permalink).Host) -}}
     {{- $path := $u.Path | default "/" -}}
     {{- $current = eq $path $page.RelPermalink -}}
     {{- $ancestor = and (ne $path site.Home.RelPermalink) (hasPrefix $page.RelPermalink $path) -}}

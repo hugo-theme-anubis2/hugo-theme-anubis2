@@ -1,7 +1,11 @@
 {{- /* openInNewTab only applies to external links: http(s) URLs whose host differs
        from the site's (incl. protocol-relative //host). In-page anchors and same-site links stay in the same tab. */ -}}
 {{- $params := partial "params-helper.html" . -}}
-{{- $u := urls.Parse .Destination -}}
-{{- $external := and $u.Host (ne (lower $u.Host) (lower (urls.Parse site.Home.Permalink).Host)) (in (slice "" "http" "https") $u.Scheme) -}}
+{{- /* Host is read with a regexp rather than urls.Parse, which fails the whole
+       build on URLs that browsers accept (e.g. a bare "%" in a Wikipedia link). */ -}}
+{{- $external := false -}}
+{{- with index (findRESubmatch `^(?i)(?:https?:)?//(?:[^/?#@]*@)?([^/?#:]+)` .Destination 1) 0 -}}
+  {{- $external = ne (lower (index . 1)) (lower (urls.Parse site.Home.Permalink).Hostname) -}}
+{{- end -}}
 <a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if and $params.openInNewTab $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}</a>
 {{- /* Trim EOF */ -}}
