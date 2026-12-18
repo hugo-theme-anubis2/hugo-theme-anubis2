@@ -20,8 +20,6 @@ A minimal Hugo theme for personal blogs and technical writing, with readable cod
 - Figure captions, smaller muted footnotes, and subtle icons on article text links.
 - Open Graph, Twitter card, and JSON-LD metadata, plus a print stylesheet.
 
-The current release is **v1.10.2**. See the [release notes](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/releases/tag/v1.10.2) for changes and upgrade guidance.
-
 ## Screenshots
 
 | Code | Math | Diagrams |
@@ -36,7 +34,15 @@ The current release is **v1.10.2**. See the [release notes](https://github.com/h
 
 ## Quick start
 
-Install [Hugo](https://gohugo.io/installation/) and Git. The theme requires **Hugo 0.158.0 or later** (declared as `min_version` in `theme.toml`); the quick start and both example configurations are verified with **Hugo 0.172.4**, the version pinned in `netlify.toml`. The built-in styles use plain CSS, so the standard Hugo edition is enough. Additional Sass requirements are described below.
+Let a coding agent set it up for you, for example with [Claude Code](https://claude.com/claude-code):
+
+```bash
+claude "Help me install the Hugo theme https://github.com/hugo-theme-anubis2/hugo-theme-anubis2"
+```
+
+Or follow the steps below.
+
+Install [Hugo](https://gohugo.io/installation/) and Git. The theme requires **Hugo 0.158.0 or later**; the quick start and both example configurations are verified with **Hugo 0.172.4**, the version pinned in `netlify.toml`. The built-in styles use plain CSS, so the standard Hugo edition is enough. Additional Sass requirements are described below.
 
 ### Create a site and install the theme
 
@@ -162,18 +168,6 @@ customcss = ["css/custom.scss"]
 ```
 
 The default transpiler is `dartsass`, so setting it explicitly is optional. LibSass was deprecated in Hugo v0.153.0 and removed in v0.170.0; `csstranspiler = "libsass"` only works on older Hugo extended builds. If a `.scss` or `.sass` file cannot be compiled, the build stops with an explanatory error. The full example keeps its Sass demonstration commented out so it can build without an additional compiler.
-
-## Contributing
-
-Report bugs and feature requests in [Issues](https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/issues), or open a pull request. For rendering issues, include your Hugo version, relevant configuration, and a small content example.
-
-To preview the example site from a theme checkout, run the full example configuration (the minimal example also builds, with fewer features enabled):
-
-```bash
-hugo server --source example-site --config hugo.full.toml --themesDir ../.. --theme "$(basename "$PWD")" -D
-```
-
-To build instead of serving, use `hugo` in place of `hugo server`. To check the minimal configuration, replace `hugo.full.toml` with `hugo.minimal.toml`.
 
 ## License
 
