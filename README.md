@@ -2,6 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Netlify Status](https://api.netlify.com/api/v1/badges/750dfb45-73dc-4a96-8920-e701e0196959/deploy-status)](https://app.netlify.com/sites/hugo-theme-anubis2/deploys)
 
+![Anubis2 on a laptop, a tablet and a phone, in light and dark modes](images/screenshot.png)
+
 A minimal Hugo theme for personal blogs and technical writing, with readable code, multilingual pages, and light and dark modes.
 
 [Live demo](https://hugo-theme-anubis2.netlify.app/) · [Features](Features.md) · [Parameters](PARAMS.md) · [Full example configuration](example-site/hugo.full.toml)
