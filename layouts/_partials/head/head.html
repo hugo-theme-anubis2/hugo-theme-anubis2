@@ -49,7 +49,7 @@
     var defaultTheme = "{{ $params.colorTheme }}";
     var theme;
     try { theme = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-    if (!theme) {
+    if (theme !== 'light' && theme !== 'dark') {
       theme = (defaultTheme && defaultTheme !== 'auto')
         ? defaultTheme
         : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
