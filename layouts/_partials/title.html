@@ -5,7 +5,7 @@
   {{- $pageSuffix = printf " - %s" (i18n "pageNumber" (dict "PageNumber" .PageNumber)) -}}
 {{- end -}}
 {{ if .Params.private }}
-    <title>Private Page - {{ $siteTitle }}</title>
+    <title>{{ i18n "privatePageTitle" }} - {{ $siteTitle }}</title>
 {{ else if .IsHome }}
     <title>{{ $siteTitle }}{{ with site.Params.homeTitleSuffix }} - {{ . }}{{ end }}{{ $pageSuffix }}</title>
 {{ else }}

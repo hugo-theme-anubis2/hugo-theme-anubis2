@@ -10,9 +10,13 @@
   {{ warnf "Anubis2: You are using the anubis2 theme without configuring 'params.anubis2'; all anubis2 settings will fallback to default values. Please check the documentation for more details: https://github.com/hugo-theme-anubis2/hugo-theme-anubis2/blob/main/PARAMS.md" }}
 {{ end }}
 
+{{/* Without params.anubis2, isset on nil logs a Hugo warning per key; use an
+     empty map so missing settings quietly fall back to their defaults. */}}
+{{ $a := site.Params.anubis2 | default dict }}
+
 {{/* Get color theme with validation */}}
 {{ $colorTheme := "light" }}
-{{ if isset site.Params.anubis2 "colortheme" }}
+{{ if isset $a "colortheme" }}
   {{ $colorTheme = site.Params.anubis2.colortheme | lower }}
 {{ end }}
 {{ if isset site.Params "colortheme" }}
@@ -26,7 +30,7 @@
 
 {{/* Get color theme switcher setting */}}
 {{ $enableColorThemeSwitcher := true }}
-{{ if isset site.Params.anubis2 "enablecolorthemeswitcher" }}
+{{ if isset $a "enablecolorthemeswitcher" }}
   {{ $enableColorThemeSwitcher = site.Params.anubis2.enablecolorthemeswitcher }}
 {{ end }}
 {{ if isset site.Params "colorthemeswitcher" }}
@@ -37,13 +41,13 @@
 
 {{/* Get copy code button setting */}}
 {{ $enableCopyCodeButton := true }}
-{{ if isset site.Params.anubis2 "enablecopycodebutton" }}
+{{ if isset $a "enablecopycodebutton" }}
   {{ $enableCopyCodeButton = site.Params.anubis2.enablecopycodebutton }}
 {{ end }}
 
 {{/* Get read more button setting */}}
 {{ $enableReadMoreButton := false }}
-{{ if isset site.Params.anubis2 "enablereadmorebutton" }}
+{{ if isset $a "enablereadmorebutton" }}
   {{ $enableReadMoreButton = site.Params.anubis2.enablereadmorebutton }}
 {{ else if isset site.Params "readmore" }}
   {{ errorf "Anubis2: The parameter 'params.readMore' is deprecated in anubis2. Use 'params.anubis2.enableReadMoreButton' instead (in hugo.yml). or define 'enableReadMoreButton' in '[params.anubis2]' (in hugo.toml)" }}
@@ -51,7 +55,7 @@
 
 {{/* Get footer attribution setting */}}
 {{ $hideFooterAttribution := false }}
-{{ if isset site.Params.anubis2 "hidefooterattribution" }}
+{{ if isset $a "hidefooterattribution" }}
   {{ $hideFooterAttribution = site.Params.anubis2.hidefooterattribution }}
 {{ end }}
 {{ if isset site.Params "hidefooterattribution" }}
@@ -59,7 +63,7 @@
 {{ end }}
 
 {{ $police := false }}
-{{ if isset site.Params.anubis2 "police" }}
+{{ if isset $a "police" }}
   {{ $police = site.Params.anubis2.police }}
 {{ end }}
 {{ if isset site.Params "police" }}
@@ -67,7 +71,7 @@
 {{ end }}
 
 {{ $icp := false }}
-{{ if isset site.Params.anubis2 "icp" }}
+{{ if isset $a "icp" }}
   {{ $icp = site.Params.anubis2.icp }}
 {{ end }}
 {{ if isset site.Params "icp" }}
@@ -76,7 +80,7 @@
 
 
 {{ $enableRssIcon := true }}
-{{ if isset site.Params.anubis2 "enablerssicon" }}
+{{ if isset $a "enablerssicon" }}
   {{ $enableRssIcon = site.Params.anubis2.enablerssicon }}
 {{ else if isset site.Params "rssassocialicon" }}
   {{ errorf "Anubis2: The parameter 'params.rssAsSocialIcon' is deprecated in anubis2. Use 'params.anubis2.enableRssIcon' instead (in hugo.yml). or define 'enableRssIcon' in '[params.anubis2]' (in hugo.toml)" }}
@@ -85,7 +89,7 @@
 {{ end }}
 
 {{ $readNextPosts := 0 }}
-{{ if isset site.Params.anubis2 "readnextposts" }}
+{{ if isset $a "readnextposts" }}
  {{ if gt site.Params.anubis2.readnextposts 0 }}
   {{ $readNextPosts = site.Params.anubis2.readnextposts }}
  {{ end }}
@@ -94,7 +98,7 @@
 {{ end }}
 
 {{ $socialIcons := slice }}
-{{ if isset site.Params.anubis2 "socialicons" }}
+{{ if isset $a "socialicons" }}
   {{ $socialIcons = site.Params.anubis2.socialicons }}
 {{ end }}
 {{ if isset site.Params "social" }}
@@ -102,35 +106,35 @@
 {{ end }}
 
 {{ $enableMathGlobally := false }}
-{{ if isset site.Params.anubis2 "enablemathglobally" }}
+{{ if isset $a "enablemathglobally" }}
   {{ $enableMathGlobally = site.Params.anubis2.enablemathglobally }}
 {{ else if isset site.Params "math" }}
   {{ errorf "Anubis2: The parameter 'params.math' is deprecated in anubis2. Use 'params.anubis2.enableMathGlobally' instead (in hugo.yml). or define 'enableMathGlobally' in '[params.anubis2]' (in hugo.toml)" }}
 {{ end }}
 
 {{ $customCSS := slice }}
-{{ if isset site.Params.anubis2 "customcss" }}
+{{ if isset $a "customcss" }}
   {{ $customCSS = site.Params.anubis2.customcss }}
 {{ else if isset site.Params "customcss" }}
   {{ errorf "Anubis2: The parameter 'params.customCSS' is deprecated in anubis2. Use 'params.anubis2.customCSS' instead (in hugo.yml). or define 'customCSS' in '[params.anubis2]' (in hugo.toml)" }}
 {{ end }}
 
 {{ $customJS := slice }}
-{{ if isset site.Params.anubis2 "customjs" }}
+{{ if isset $a "customjs" }}
   {{ $customJS = site.Params.anubis2.customjs }}
 {{ else if isset site.Params "customjs" }}
   {{ errorf "Anubis2: The parameter 'params.customJS' is deprecated in anubis2. Use 'params.anubis2.customJS' instead (in hugo.yml). or define 'customJS' in '[params.anubis2]' (in hugo.toml)" }}
 {{ end }}
 
 {{ $enableSummary := true }}
-{{ if isset site.Params.anubis2 "enablesummary" }}
+{{ if isset $a "enablesummary" }}
   {{ $enableSummary = site.Params.anubis2.enablesummary }}
 {{ else if isset site.Params "disablesummary" }}
   {{ errorf "Anubis2: The parameter 'params.disableSummary' is deprecated in anubis2. Use 'params.anubis2.enableSummary' instead (in hugo.yml). or define 'enableSummary' in '[params.anubis2]' (in hugo.toml)" }}
 {{ end }}
 
 {{ $tocWordCount := 200 }}
-{{ if isset site.Params.anubis2 "tocwordcount" }}
+{{ if isset $a "tocwordcount" }}
   {{ $tocWordCount = site.Params.anubis2.tocwordcount }}
 {{ else if isset site.Params "toc" }}
   {{ errorf "Anubis2: The parameter 'params.toc' is deprecated in anubis2. Use 'params.anubis2.tocWordCount' instead (in hugo.yml). or define 'tocWordCount' in '[params.anubis2]' (in hugo.toml)" }}
@@ -138,14 +142,14 @@
 
 <!-- This will affect the links in markdown. Not affect the site navigation. -->
 {{ $openInNewTab := true }}
-{{ if isset site.Params.anubis2 "openinnewtab" }}
+{{ if isset $a "openinnewtab" }}
   {{ $openInNewTab = site.Params.anubis2.openinnewtab }}
 {{ end }}
 
 {{/* CSS transpiler for custom Sass/SCSS: "dartsass" (default; needs the dart-sass
      binary on PATH at build time) or "libsass" (only Hugo extended < v0.170). */}}
 {{ $cssTranspiler := "dartsass" }}
-{{ if isset site.Params.anubis2 "csstranspiler" }}
+{{ if isset $a "csstranspiler" }}
   {{ $cssTranspiler = lower (string site.Params.anubis2.csstranspiler) }}
   {{ if not (in (slice "dartsass" "libsass") $cssTranspiler) }}
     {{ errorf "Anubis2: Invalid params.anubis2.cssTranspiler '%s'. Must be one of: dartsass, libsass" $cssTranspiler }}
@@ -229,7 +233,7 @@
 {{ end }}
 
 <!-- Basic type checks -->
-{{ if isset site.Params.anubis2 "readnextposts" }}
+{{ if isset $a "readnextposts" }}
   {{ $rawRnp := site.Params.anubis2.readnextposts }}
   {{ $t := printf "%T" $rawRnp }}
   {{ if ne $t "int64" }}
@@ -239,7 +243,7 @@
 
 {{ $boolTop := slice "enablecolorthemeswitcher" "enablecopycodebutton" "enablerssicon" "enablereadmorebutton" "enablemathglobally" "enablesummary" "openinnewtab" }}
 {{ range $k := $boolTop }}
-  {{ if isset site.Params.anubis2 $k }}
+  {{ if isset $a $k }}
     {{ $t := printf "%T" (index site.Params.anubis2 $k) }}
     {{ if ne $t "bool" }}
       {{ warnf "Anubis2: params.anubis2.%s should be boolean; got %s" $k $t }}

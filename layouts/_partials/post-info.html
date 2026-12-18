@@ -22,14 +22,7 @@
     {{- /* author may be a string, a list of strings, or a map like {name, email};
            only the name is ever printed (never the email). */ -}}
     {{- $author := .Params.author | default site.Params.author -}}
-    {{- $authorName := "" -}}
-    {{- if reflect.IsMap $author -}}
-        {{- $authorName = index $author "name" | default "" -}}
-    {{- else if reflect.IsSlice $author -}}
-        {{- $authorName = delimit $author ", " -}}
-    {{- else if $author -}}
-        {{- $authorName = string $author -}}
-    {{- end }}
+    {{- $authorName := partial "head/author-name.html" $author }}
     {{ with $authorName }}
     <a href="{{ site.BaseURL }}" class="p-name p-author post-hidden-author h-card" rel="me">{{ . }}</a>
     {{ end }}
