@@ -23,7 +23,7 @@
                         }
                     </style>
                 {{ end }}
-                <h2 class="p-name post-title{{ if .Params.favorite }} favorite{{end}}{{ if .Params.draft }} draft{{end}} {{ if fileExists $iconPath}}post-icon-{{$random}}{{end}}">
+                <h2 class="p-name post-title{{ if .Params.favorite }} favorite{{end}}{{ if .Draft }} draft{{end}} {{ if fileExists $iconPath}}post-icon-{{$random}}{{end}}">
                     <a class="u-url" href="{{ .RelPermalink }}">{{ trim .Title " " | markdownify }}</a>
                 </h2>
             </header>

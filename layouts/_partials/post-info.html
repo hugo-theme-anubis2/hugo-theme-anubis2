@@ -5,14 +5,14 @@
 {{ $machineDateFormat := "2006-01-02" }}
 
 <div class="post-info noselect">
-    {{ if .Params.date }}
+    {{ if not .Date.IsZero }}
         <div class="post-date dt-published">
-            <time datetime="{{ .Params.date.Format $machineDateFormat }}">
-                {{- .Params.date.Format $dateFormat -}}
+            <time datetime="{{ .Date.Format $machineDateFormat }}">
+                {{- .Date.Format $dateFormat -}}
             </time>
-            {{ if ne .Params.date .Params.lastMod -}}
-                [{{ i18n "lastMod" }} <time datetime="{{ .Params.lastMod.Format $machineDateFormat }}">
-                    {{- .Params.lastMod.Format $dateFormat -}}
+            {{ if ne .Date .Lastmod -}}
+                [{{ i18n "lastMod" }} <time datetime="{{ .Lastmod.Format $machineDateFormat }}">
+                    {{- .Lastmod.Format $dateFormat -}}
                 </time>]
             {{- end }}
         </div>

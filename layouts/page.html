@@ -25,7 +25,7 @@
                             }
                         </style>
                     {{ end }}
-                    <h1 class="p-name post-title{{ if .Params.favorite }} favorite{{end}}{{ if .Params.draft }} draft{{end}} {{ if fileExists $iconPath}}post-icon-{{$random}}{{end}}">{{ trim .Title  " " | markdownify }}</h1>
+                    <h1 class="p-name post-title{{ if .Params.favorite }} favorite{{end}}{{ if .Draft }} draft{{end}} {{ if fileExists $iconPath}}post-icon-{{$random}}{{end}}">{{ trim .Title  " " | markdownify }}</h1>
                     {{ partial "post-language-switcher.html" . }}
                 </header>
                 {{ if .Params.humanDeclared }}
